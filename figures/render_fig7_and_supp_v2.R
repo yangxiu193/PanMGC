@@ -41,6 +41,7 @@ k27_p <- read_tsv(file.path(DATA_DIR, "fig7_h3k27me3_perm_10000.tsv"), show_col_
 epig  <- read_tsv(file.path(DATA_DIR, "fig7_epigenetic_loci.tsv"), show_col_types = FALSE)
 te_df <- read_tsv(file.path(DATA_DIR, "fig7_te_superfamily_vehicles.tsv"), show_col_types = FALSE)
 st3d  <- read_tsv(file.path(DATA_DIR, "fig7_structure_3d_coords.tsv"), show_col_types = FALSE)
+dock3d <- read_tsv(file.path(DATA_DIR, "fig7_docked_ligands_3d.tsv"), show_col_types = FALSE)
 
 # ==============================================================================
 # MAIN FIGURE 7 (5-PANEL SYNTHESIS: Benchmark + Selection + 3D Chromatin/H3K27me3 + TE + AlphaFold2)
@@ -149,64 +150,112 @@ p7c <- ggplot(kd_df, aes(x = x, y = y)) +
 te_sub <- te_df %>%
   filter(structural_category != "Intact_SingleCopy", te_code != "DHH") %>%
   mutate(
-    cat_lbl = recode(structural_category,
-      "Relocated"         = "Relocated Enzyme",
-      "Tandem_CNV"        = "Tandem CNV (cn>1)",
-      "Absent_Breakpoint" = "Deletion Breakpoint"
+    cat_lbl = factor(
+      recode(structural_category,
+        "Relocated"         = "Out-of-Window Homolog",
+        "Tandem_CNV"        = "In-Window Multi-Hit (cn>1)",
+        "Absent_Breakpoint" = "Deletion Breakpoint"
+      ),
+      levels = c("Out-of-Window Homolog", "In-Window Multi-Hit (cn>1)", "Deletion Breakpoint")
     ),
     te_short = recode(te_code,
       "DTM" = "Pack-MULE (DTM)",
-      "DTC" = "CACTA (DTC)***",
-      "DTA" = "hAT (DTA)***",
+      "DTC" = "CACTA (DTC)",
+      "DTA" = "hAT (DTA)",
       "DTH" = "Harbinger (DTH)",
-      "DTT" = "Mariner (DTT)*",
+      "DTT" = "Mariner (DTT)",
       "RLG" = "LTR-Gypsy (RLG)",
-      "RLC" = "LTR-Copia (RLC)*",
+      "RLC" = "LTR-Copia (RLC)",
       "RIX" = "LINE (RIX)"
-    )
+    ),
+    sig_lbl = case_when(
+      fdr_bh_27 < 0.001 ~ "***",
+      fdr_bh_27 < 0.05  ~ "*",
+      TRUE              ~ ""
+    ),
+    sig_x = ifelse(fold_vs_intact >= 1.0, fold_vs_intact + 0.08, pmax(0.02, fold_vs_intact - 0.08)),
+    sig_hj = ifelse(fold_vs_intact >= 1.0, 0, 1)
   )
 
-p7d <- ggplot(te_sub, aes(x = fold_vs_intact, y = reorder(te_short, fold_vs_intact), color = cat_lbl)) +
+p7d <- ggplot(te_sub, aes(x = fold_vs_intact, y = reorder(te_short, fold_vs_intact), color = cat_lbl, group = cat_lbl)) +
   geom_vline(xintercept = 1.0, linetype = "dashed", color = "#475569", linewidth = 0.5) +
   geom_linerange(aes(xmin = 1.0, xmax = fold_vs_intact),
-                 position = position_dodge(width = 0.62), linewidth = 0.80) +
-  geom_point(aes(size = pct_windows), position = position_dodge(width = 0.62), alpha = 0.94) +
+                 position = position_dodge(width = 0.68), linewidth = 0.80) +
+  geom_point(aes(size = pct_windows), position = position_dodge(width = 0.68), alpha = 0.94) +
+  geom_text(
+    aes(x = sig_x, label = sig_lbl, hjust = sig_hj),
+    position = position_dodge(width = 0.68), size = 2.75, fontface = "bold", show.legend = FALSE
+  ) +
   scale_color_manual(
-    values = c("Relocated Enzyme" = "#0066FF", "Tandem CNV (cn>1)" = "#D9048E", "Deletion Breakpoint" = "#FF7F00"),
+    values = c("Out-of-Window Homolog" = "#0066FF", "In-Window Multi-Hit (cn>1)" = "#D9048E", "Deletion Breakpoint" = "#FF7F00"),
     name = NULL, guide = guide_legend(nrow = 2)
   ) +
-  scale_size_continuous(range = c(1.9, 4.4), guide = "none") +
+  scale_size_continuous(range = c(1.9, 4.3), guide = "none") +
+  scale_x_continuous(limits = c(-0.18, 3.65)) +
   labs(x = "Flanking TE Enrichment vs Conserved Intact (Fold)", y = NULL) +
   theme_nature()
 
-# Panel 7e: 3D Native Oryza AlphaFold2 Backbones & Active-Site Motifs (Ric016 BAHD OsTBT2 & PBGC CYP76M6)
+# Panel 7e: Verified Official EBI AlphaFold2 Active-Site Docking & Allelic Truncation (OsTBT2 & OsBAHD_42480)
+p7e_lvls <- c(
+  "OsTBT2 (AF-Q2R0J4, LOC_Os11g42370)\n+ N-Cinnamoyl Serotonin (-9.03 kcal/mol, His155 2.96 Å)",
+  "OsBAHD_42480 (LOC_Os11g42480)\nWild 468 aa (AF-A0A0E0J4X9) vs Nip 182 aa (AF-A0A0N7KTA0)"
+)
+
 st_main <- st3d %>%
-  filter(protein %in% c("Ric016_BAHD_TBT2", "RicPBGC_CYP76M6")) %>%
+  filter(protein %in% c("Ric016_OsTBT2", "Ric016_BAHD_42480")) %>%
   mutate(
-    panel_lbl = recode(protein,
-      "Ric016_BAHD_TBT2" = "Ric016 BAHD OsTBT2\n(AF-Q2R0K3, pLDDT 90.3)",
-      "RicPBGC_CYP76M6"  = "PBGC CYP76M6\n(AF-Q6Z5I7, pLDDT 90.2)"
+    panel_lbl = factor(
+      recode(protein,
+        "Ric016_OsTBT2"     = p7e_lvls[1],
+        "Ric016_BAHD_42480" = p7e_lvls[2]
+      ),
+      levels = p7e_lvls
     ),
-    fold_domain = ifelse(plddt >= 70, "Confident Core (>=70)", "Flexible Loop (<70)")
+    fold_domain = case_when(
+      protein == "Ric016_BAHD_42480" & res_idx > 182 ~ "Excised C-Domain (183-468)",
+      plddt < 70                                     ~ "Flexible Loop (<70)",
+      TRUE                                           ~ "Intact / Retained Core"
+    )
   )
 
+dock_main <- dock3d %>%
+  filter(protein == "Ric016_OsTBT2") %>%
+  mutate(panel_lbl = factor(p7e_lvls[1], levels = p7e_lvls))
+
 p7e <- ggplot(st_main, aes(x = x_angstrom, y = y_angstrom)) +
-  geom_path(aes(group = protein), color = "#0F172A", linewidth = 1.30, alpha = 0.65) +
-  geom_path(aes(color = fold_domain, group = protein), linewidth = 0.85, alpha = 0.92) +
+  geom_path(aes(group = protein), color = "#0F172A", linewidth = 1.25, alpha = 0.62) +
+  geom_path(aes(color = fold_domain, group = protein), linewidth = 0.85, alpha = 0.94) +
+  geom_point(
+    data = dock_main,
+    aes(x = x_angstrom, y = y_angstrom, fill = "Docked Ligand"),
+    shape = 23, size = 1.95, color = "#0F172A", stroke = 0.42, alpha = 0.95
+  ) +
   geom_point(
     data = st_main %>% filter(structural_role == "Catalytic_Active_Site"),
-    aes(fill = "Active-Site Motif"),
-    shape = 21, size = 2.7, color = "#0F172A", stroke = 0.58
+    aes(fill = "Catalytic Motif"),
+    shape = 21, size = 2.75, color = "#0F172A", stroke = 0.58
   ) +
   facet_wrap(~ panel_lbl, scales = "free") +
   scale_color_manual(
-    values = c("Confident Core (>=70)" = "#0066FF", "Flexible Loop (<70)" = "#FF7F00"),
-    name = NULL
+    values = c(
+      "Intact / Retained Core"     = "#0066FF",
+      "Excised C-Domain (183-468)" = "#FF7F00",
+      "Flexible Loop (<70)"        = "#94A3B8"
+    ),
+    name = NULL,
+    guide = guide_legend(nrow = 2, order = 1)
   ) +
-  scale_fill_manual(values = c("Active-Site Motif" = "#E6194B"), name = NULL) +
-  labs(x = "AlphaFold2 X Coordinate (Å)", y = "Y Coordinate (Å)") +
-  theme_nature(base_size = 9.0) +
-  theme(strip.text = element_text(face = "bold", color = "white", size = 7.8, lineheight = 0.94))
+  scale_fill_manual(
+    values = c("Catalytic Motif" = "#E6194B", "Docked Ligand" = "#FFB703"),
+    name = NULL,
+    guide = guide_legend(nrow = 2, order = 2)
+  ) +
+  labs(x = "3D Atomic X Coordinate (Å)", y = "Y Coordinate (Å)") +
+  theme_nature(base_size = 8.9) +
+  theme(
+    strip.text = element_text(face = "bold", color = "white", size = 7.25, lineheight = 0.94),
+    legend.text = element_text(size = 7.4)
+  )
 
 top_row <- p7a | p7b | p7c
 bot_row <- (p7d | p7e) + plot_layout(widths = c(0.95, 1.25))
@@ -449,38 +498,65 @@ sfig3 <- (sf3a | sf3b) + plot_annotation(tag_levels = "a") & theme(plot.tag = el
 ggsave(file.path(FIG_DIR, "SuppFig3_Chromatin_TAD_H3K27me3.pdf"), sfig3, width = 11.8, height = 5.1, device = cairo_pdf)
 ggsave(file.path(FIG_DIR, "SuppFig3_Chromatin_TAD_H3K27me3.png"), sfig3, width = 11.8, height = 5.1, dpi = 320)
 
-# Supplementary Fig. 4: Multi-Enzyme Depth-Cased Native Oryza AlphaFold2 pLDDT & Active-Site Gallery
+# Supplementary Fig. 4: Verified Canonical Cluster Enzymes (Official EBI AlphaFold2 & Native Citrullus ESMFold)
+sf4_lvls <- c(
+  "Ric016 OsTBT2\n(AF-Q2R0J4, score -9.03)",
+  "Ric016 OsBAHD_42480\n(AF-A0A0E0J4X9, 468 aa)",
+  "Ric016 OsTyrAT_42510\n(AF-A0A0P0Y4R5, score -6.40)",
+  "Cit033 ClUGE_193860\n(ESMFold, score -10.49)",
+  "PBGC CYP76M6\n(AF-Q6Z5I7, score -7.43)"
+)
+
 st_gal <- st3d %>%
   mutate(
     prot_lbl = factor(
       recode(protein,
-        "Ric016_BAHD_TBT2"  = "Ric016 BAHD (AF-Q2R0K3)",
-        "RicPBGC_CYP76M6"   = "PBGC CYP76M6 (AF-Q6Z5I7)",
-        "RicPBGC_UGT79"     = "PBGC UGT79 (AF-Q7XT97)",
-        "Ric016_Partner_AT" = "Ric016 Partner AT (AF-A0A0P0Y4R5)"
+        "Ric016_OsTBT2"         = sf4_lvls[1],
+        "Ric016_BAHD_42480"     = sf4_lvls[2],
+        "Ric016_TyrAT_42510"    = sf4_lvls[3],
+        "Cit033_Citrullus_Epim" = sf4_lvls[4],
+        "RicPBGC_CYP76M6"       = sf4_lvls[5]
       ),
-      levels = c(
-        "Ric016 BAHD (AF-Q2R0K3)",
-        "PBGC CYP76M6 (AF-Q6Z5I7)",
-        "PBGC UGT79 (AF-Q7XT97)",
-        "Ric016 Partner AT (AF-A0A0P0Y4R5)"
-      )
+      levels = sf4_lvls
+    )
+  )
+
+dock_gal <- dock3d %>%
+  mutate(
+    prot_lbl = factor(
+      recode(protein,
+        "Ric016_OsTBT2"         = sf4_lvls[1],
+        "Ric016_TyrAT_42510"    = sf4_lvls[3],
+        "Cit033_Citrullus_Epim" = sf4_lvls[4],
+        "RicPBGC_CYP76M6"       = sf4_lvls[5]
+      ),
+      levels = sf4_lvls
     )
   )
 
 sfig4 <- ggplot(st_gal, aes(x = x_angstrom, y = z_angstrom)) +
-  geom_path(aes(group = prot_lbl), color = "#0F172A", linewidth = 1.45, alpha = 0.72) +
-  geom_path(aes(color = plddt, group = prot_lbl), linewidth = 0.95) +
+  geom_path(aes(group = prot_lbl), color = "#0F172A", linewidth = 1.35, alpha = 0.72) +
+  geom_path(aes(color = plddt, group = prot_lbl), linewidth = 0.90) +
+  geom_point(
+    data = dock_gal,
+    aes(x = x_angstrom, y = z_angstrom, fill = "Docked Substrate"),
+    shape = 23, size = 1.9, color = "#0F172A", stroke = 0.42
+  ) +
   geom_point(
     data = st_gal %>% filter(structural_role == "Catalytic_Active_Site"),
-    shape = 21, size = 2.8, fill = "#E6194B", color = "#0F172A", stroke = 0.65
+    aes(fill = "Catalytic Motif"),
+    shape = 21, size = 2.6, color = "#0F172A", stroke = 0.58
   ) +
   facet_wrap(~ prot_lbl, scales = "free", nrow = 1) +
-  scale_color_viridis_c(option = "plasma", name = "AlphaFold2 pLDDT") +
-  labs(x = "X Coordinate (Å)", y = "Z Coordinate (Å)") +
+  scale_color_viridis_c(option = "plasma", name = "pLDDT Confidence") +
+  scale_fill_manual(
+    values = c("Catalytic Motif" = "#E6194B", "Docked Substrate" = "#00C49A"),
+    name = NULL
+  ) +
+  labs(x = "3D Atomic X Coordinate (Å)", y = "Z Coordinate (Å)") +
   theme_nature() +
-  theme(strip.text = element_text(face = "bold", color = "white", size = 8.1))
-ggsave(file.path(FIG_DIR, "SuppFig4_AlphaFold2_Gallery.pdf"), sfig4, width = 12.8, height = 4.6, device = cairo_pdf)
-ggsave(file.path(FIG_DIR, "SuppFig4_AlphaFold2_Gallery.png"), sfig4, width = 12.8, height = 4.6, dpi = 320)
+  theme(strip.text = element_text(face = "bold", color = "white", size = 7.7, lineheight = 0.94))
+ggsave(file.path(FIG_DIR, "SuppFig4_AlphaFold2_Gallery.pdf"), sfig4, width = 13.8, height = 4.7, device = cairo_pdf)
+ggsave(file.path(FIG_DIR, "SuppFig4_AlphaFold2_Gallery.png"), sfig4, width = 13.8, height = 4.7, dpi = 320)
 
 cat("Rendered Fig7 and Supplementary Figs 1-4 successfully!\n")

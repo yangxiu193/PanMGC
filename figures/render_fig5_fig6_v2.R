@@ -117,13 +117,13 @@ p5b <- ggplot(dens_df, aes(x = x, y = y)) +
            color = "#E6194B", linewidth = 1.15) +
   annotate("point", x = 41.8, y = max_y * 0.80, shape = 23, size = 3.8,
            fill = "#E6194B", color = "#0F172A", stroke = 0.7) +
-  annotate("text", x = 42.35, y = max_y * 0.80,
-           label = "Observed: 41.8%\nP = 0.023 | OR = 1.66",
-           hjust = 0, size = 2.75, fontface = "bold", color = "#B91C1C", lineheight = 0.92) +
+  annotate("text", x = 42.35, y = max_y * 0.78,
+           label = "Locus: 41.8% (Perm P = 0.023)\nGene-level OR = 1.66",
+           hjust = 0, size = 2.55, fontface = "bold", color = "#B91C1C", lineheight = 0.92) +
   annotate("text", x = null_mean, y = max_y * 1.10,
            label = sprintf("10,000x Null (%.1f%%)", null_mean),
            hjust = 0.5, size = 2.7, fontface = "bold", color = "#1E3A8A") +
-  scale_x_continuous(limits = c(21.5, 50.5), expand = c(0.01, 0)) +
+  scale_x_continuous(limits = c(21.5, 53.5), expand = c(0.01, 0)) +
   scale_y_continuous(limits = c(0, max_y * 1.20), expand = c(0, 0)) +
   labs(x = "Pan-MGC Loci Hitting mGWAS QTLs (%)", y = "Null Density") +
   theme_nature()
@@ -222,11 +222,11 @@ oh_rose <- oh_rose %>%
   left_join(rose_order %>% select(short, idx, tot_e), by = "short")
 
 ORGAN_PAL <- c(
-  "Caryopsis"     = "#FFB703",
-  "Embryo"        = "#00A86B",
-  "Inflorescence" = "#D9048E",
-  "Root"          = "#7B2CBF",
-  "Shoot"         = "#0066FF"
+  "Caryopsis"          = "#FFB703",
+  "Germinating embryo" = "#00A86B",
+  "Inflorescence"      = "#D9048E",
+  "Root"               = "#7B2CBF",
+  "Shoot"              = "#0066FF"
 )
 
 max_stack <- max(rose_order$tot_e)
@@ -271,15 +271,35 @@ p6c <- ggplot(co_b, aes(x = grp, y = pearson_r, fill = grp, color = grp)) +
 al_df <- read_tsv(file.path(DATA_DIR, "fig6_panbart20_allele_coupling.tsv"), show_col_types = FALSE) %>%
   mutate(
     agrp = ifelse(state == "intact", "Intact Allele", "Disrupted Allele"),
-    agrp = factor(agrp, levels = c("Intact Allele", "Disrupted Allele"))
+    agrp = factor(agrp, levels = c("Intact Allele", "Disrupted Allele")),
+    rel_pct = rel_expr * 100
   )
 
-p6d <- ggplot(al_df, aes(x = agrp, y = rel_expr * 100, fill = agrp, color = agrp)) +
+# Dynamically compute 38-locus equal-weighted stratified 10,000-permutation P & pooled MWU P
+set.seed(20261201)
+loc_split <- split(al_df, al_df$locus_id)
+obs_loc_diffs <- vapply(loc_split, function(d) {
+  mean(d$rel_pct[d$state == "intact"]) - mean(d$rel_pct[d$state != "intact"])
+}, numeric(1))
+obs_mean_6d <- mean(obs_loc_diffs)
+n_perm_6d <- 10000L
+perm_means_6d <- replicate(n_perm_6d, {
+  mean(vapply(loc_split, function(d) {
+    v <- sample(d$rel_pct)
+    n1 <- sum(d$state == "intact")
+    mean(v[seq_len(n1)]) - mean(v[(n1 + 1L):length(v)])
+  }, numeric(1)))
+})
+perm_p_6d <- (sum(abs(perm_means_6d) >= abs(obs_mean_6d)) + 1.0) / (n_perm_6d + 1.0)
+wt_6d <- wilcox.test(al_df$rel_pct[al_df$state == "intact"], al_df$rel_pct[al_df$state != "intact"])
+
+p6d <- ggplot(al_df, aes(x = agrp, y = rel_pct, fill = agrp, color = agrp)) +
   geom_violin(alpha = 0.38, trim = TRUE, width = 0.66, show.legend = FALSE) +
   ggforce::geom_sina(size = 1.15, alpha = 0.68, maxwidth = 0.44, show.legend = FALSE) +
   geom_boxplot(width = 0.16, fill = "white", color = "#0F172A", outlier.shape = NA, linewidth = 0.4, show.legend = FALSE) +
-  annotate("text", x = 1.5, y = 104.5, label = "Stratified Perm P = 1.0e-4\nMWU P = 3.89e-3 (20 Cultivars)",
-           fontface = "bold", size = 2.65, color = "#0F172A", lineheight = 0.92) +
+  annotate("text", x = 1.5, y = 104.5,
+           label = sprintf("Within-Locus +%0.1f%% (Perm P = %.1e)\nMWU P = %.2e (20 Cultivars)", obs_mean_6d, perm_p_6d, wt_6d$p.value),
+           fontface = "bold", size = 2.55, color = "#0F172A", lineheight = 0.92) +
   scale_fill_manual(values = c("Intact Allele" = "#00A86B", "Disrupted Allele" = "#FF7F00")) +
   scale_color_manual(values = c("Intact Allele" = "#00A86B", "Disrupted Allele" = "#FF7F00")) +
   scale_y_continuous(limits = c(0, 113)) +

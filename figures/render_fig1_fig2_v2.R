@@ -151,7 +151,7 @@ p1a <- ggplot() +
   annotate("text", x = 0.4, y = y_vals, label = c("Intact", "LoF", "Absent", "Relocated"),
            hjust = 1, fontface = "bold", size = 3.1, color = "#0F172A") +
   annotate("text", x = c(2.6, 7.8, 13.0, 15.88), y = c(4.48, 4.48, 4.48, 0.50),
-           label = c("-10 Syntenic Anchors", "Denoised Core Enzymes", "+10 Syntenic Anchors", "Unlinked Chr"),
+           label = c("-10 Syntenic Anchors", "Denoised Core Enzymes", "+10 Syntenic Anchors", "Distal / Ectopic"),
            fontface = "bold", size = 2.85, color = c("#1E3A8A", "#00A86B", "#1E3A8A", "#7B2CBF")) +
   scale_fill_manual(
     values = GENE_COLS,

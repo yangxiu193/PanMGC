@@ -267,9 +267,9 @@ grid_df <- bind_rows(grid_segs)
 tri_border <- tibble(x = c(0, 1, 0.5, 0), y = c(0, 0, h_tri, 0))
 
 REGIME_COLS <- c(
-  "Chromosomal Recruitment" = "#0066FF",
-  "Natural Deletion"        = "#7B2CBF",
-  "Bottleneck Nonsense"     = "#E6194B"
+  "Out-of-Window Homolog" = "#0066FF",
+  "Natural Deletion"      = "#7B2CBF",
+  "Bottleneck Nonsense"   = "#E6194B"
 )
 
 p4a <- ggplot() +
@@ -277,7 +277,7 @@ p4a <- ggplot() +
   geom_segment(data = grid_df, aes(x = x, y = y, xend = xend, yend = yend),
                color = "#CBD5E1", linetype = "dashed", linewidth = 0.35) +
   ggforce::geom_mark_hull(
-    data = tern %>% filter(macro_regime == "Chromosomal Recruitment"),
+    data = tern %>% filter(macro_regime == "Out-of-Window Homolog"),
     aes(x = tx, y = ty), fill = "#0066FF", color = "#0066FF",
     concavity = 5, expand = unit(3, "mm"), alpha = 0.14, linewidth = 0.45
   ) +
@@ -305,7 +305,7 @@ p4a <- ggplot() +
     min.segment.length = 0.02, segment.color = "#475569", segment.size = 0.35,
     seed = 42, max.overlaps = 30
   ) +
-  annotate("text", x = 0.5, y = h_tri + 0.06, label = "Relocation / Recruitment (100%)",
+  annotate("text", x = 0.5, y = h_tri + 0.06, label = "Out-of-Window Homolog (100%)",
            fontface = "bold", size = 3.2, color = "#0055D4") +
   annotate("text", x = -0.04, y = -0.055, label = "Local Deletion (100%)",
            hjust = 0, fontface = "bold", size = 3.1, color = "#7B2CBF") +
@@ -370,7 +370,7 @@ p4c <- ggplot(tern, aes(x = p_reloc * 100, y = tandem_cnv_pct)) +
   scale_size_continuous(range = c(2.8, 6.5), guide = "none") +
   scale_x_continuous(limits = c(-2, 85)) +
   scale_y_continuous(limits = c(-0.4, 11.6)) +
-  labs(x = "Inter-Chromosomal Relocation (%)", y = "Cluster Tandem CNV (%)") +
+  labs(x = "Out-of-Window Homologs (%)", y = "In-Window Multi-Hit (%)") +
   theme_nature()
 
 fig4 <- (p4a | (p4b / p4c + plot_layout(heights = c(0.48, 0.52)))) +
