@@ -1,0 +1,195 @@
+id	species	material	dup_rep	dup_group_size	seed_label	inferred_subpop	knn
+CIT_0001	Citrullus amarus	USVL246	CIT_0001	2			
+CIT_0002	Citrullus amarus	USVL531	CIT_0002	2			
+CIT_0003	Citrullus amarus	PI189225	CIT_0003	2			
+CIT_0004	Citrullus amarus	PI_482276	CIT_0004	3			
+CIT_0005	Citrullus amarus	PI_271769	CIT_0005	2			
+CIT_0006	Citrullus amarus	RCAT_055816	CIT_0006	4			
+CIT_0007	Citrullus amarus	PI_296341-FR	CIT_0007	3			
+CIT_0008	Citrullus amarus	USVL246	CIT_0001	2			
+CIT_0009	Citrullus amarus	PI 299379	CIT_0009	1			
+CIT_0010	Citrullus amarus	PI 189225	CIT_0010	1			
+CIT_0011	Citrullus amarus	PI 296341-FR	CIT_0007	3			
+CIT_0012	Citrullus amarus	RCAT 055816	CIT_0006	4			
+CIT_0013	Citrullus amarus	PI 482276	CIT_0004	3			
+CIT_0014	Citrullus amarus	PI 271769	CIT_0005	2			
+CIT_0015	Citrullus amarus	PI 189225	CIT_0003	2			
+CIT_0016	Citrullus amarus	usvl252	CIT_0016	1			
+CIT_0017	Citrullus amarus	PI 482307	CIT_0017	1			
+CIT_0018	Citrullus amarus	PI 296341	CIT_0007	3			
+CIT_0019	Citrullus amarus	YongZhenM	CIT_0019	1			
+CIT_0020	Citrullus amarus	PI 500327	CIT_0020	1			
+CIT_0021	Citrullus amarus	WZ101M	CIT_0006	4			
+CIT_0022	Citrullus amarus	USVL246-FR2	CIT_0006	4			
+CIT_0023	Citrullus amarus	PI 500303	CIT_0023	1			
+CIT_0024	Citrullus amarus	PI 494817	CIT_0024	1			
+CIT_0025	Citrullus amarus	PI 482333	CIT_0025	1			
+CIT_0026	Citrullus amarus	PI 482331	CIT_0026	1			
+CIT_0027	Citrullus amarus	PI 482303	CIT_0027	1			
+CIT_0028	Citrullus amarus	PI 482293	CIT_0028	1			
+CIT_0029	Citrullus amarus	BVRC482286	CIT_0029	1			
+CIT_0030	Citrullus amarus	PI 482276	CIT_0004	3			
+CIT_0031	Citrullus amarus	PI 244018	CIT_0031	1			
+CIT_0032	Citrullus colocynthis	PI 525081	CIT_0032	1			
+CIT_0033	Citrullus colocynthis	PI 537300	CIT_0033	2			
+CIT_0034	Citrullus colocynthis	PI 632755	CIT_0034	1			
+CIT_0035	Citrullus colocynthis	PI 652554	CIT_0035	1			
+CIT_0036	Citrullus colocynthis	PI 432337	CIT_0036	1			
+CIT_0037	Citrullus colocynthis	PI 525082	CIT_0037	1			
+CIT_0038	Citrullus colocynthis	PI 386019	CIT_0038	2			
+CIT_0039	Citrullus colocynthis	PI 386015	CIT_0038	2			
+CIT_0040	Citrullus colocynthis	PI 537300	CIT_0033	2			
+CIT_0041	Citrullus colocynthis		CIT_0041	1			
+CIT_0042	Citrullus ecirrhosus	PI 673135	CIT_0042	3			
+CIT_0043	Citrullus ecirrhosus	PI 673135	CIT_0042	3			
+CIT_0044	Citrullus ecirrhosus	PI 674447	CIT_0042	3			
+CIT_0045	Citrullus lanatus	97103	CIT_0045	90			
+CIT_0046	Citrullus lanatus	WCG	CIT_0045	90			
+CIT_0047	Citrullus lanatus	cordophanus	CIT_0047	3			
+CIT_0048	Citrullus lanatus	G42_pku	CIT_0045	90			
+CIT_0049	Citrullus lanatus	PI_381740	CIT_0049	2			
+CIT_0050	Citrullus lanatus	DaBanHongZiGua	CIT_0050	3			
+CIT_0051	Citrullus lanatus	PKR6	CIT_0051	2			
+CIT_0052	Citrullus lanatus	HeiShanRen	CIT_0052	1			
+CIT_0053	Citrullus lanatus	PI_254622	CIT_0053	2			
+CIT_0054	Citrullus lanatus	ShiHongNo2	CIT_0045	90			
+CIT_0055	Citrullus lanatus	Sugarlee	CIT_0045	90			
+CIT_0056	Citrullus lanatus	Calhoun Gray	CIT_0045	90			
+CIT_0057	Citrullus lanatus	PI 288522	CIT_0057	2			
+CIT_0058	Citrullus lanatus	SanBaiGua	CIT_0058	3			
+CIT_0059	Citrullus lanatus	Allsugar	CIT_0045	90			
+CIT_0060	Citrullus lanatus	Charleston Gray	CIT_0045	90			
+CIT_0062	Citrullus lanatus	97103	CIT_0045	90			
+CIT_0063	Citrullus lanatus	Charleston Gray	CIT_0045	90			
+CIT_0064	Citrullus lanatus	Kordofan	CIT_0047	3			
+CIT_0065	Citrullus lanatus	242-1	CIT_0065	1			
+CIT_0066	Citrullus lanatus	159-1	CIT_0066	1			
+CIT_0067	Citrullus lanatus	Allsugar	CIT_0045	90			
+CIT_0068	Citrullus lanatus	Calhoun Gray	CIT_0045	90			
+CIT_0069	Citrullus lanatus	Charleston Gray	CIT_0045	90			
+CIT_0070	Citrullus lanatus	PKR6	CIT_0051	2			
+CIT_0071	Citrullus lanatus	Sugarlee	CIT_0045	90			
+CIT_0072	Citrullus lanatus	ShiHongNo2	CIT_0045	90			
+CIT_0073	Citrullus lanatus	SanBaiGua	CIT_0058	3			
+CIT_0074	Citrullus lanatus	DaBanHongZiGua	CIT_0050	3			
+CIT_0075	Citrullus lanatus	PI 288522	CIT_0057	2			
+CIT_0076	Citrullus lanatus	PI 254622	CIT_0053	2			
+CIT_0077	Citrullus lanatus	PI 381740	CIT_0049	2			
+CIT_0078	Citrullus lanatus	HeiShanRen	CIT_0045	90			
+CIT_0079	Citrullus lanatus	DaBanHongZiGua	CIT_0050	3			
+CIT_0080	Citrullus lanatus	ZZJM	CIT_0045	90			
+CIT_0081	Citrullus lanatus	TWFYingRou	CIT_0081	3			
+CIT_0082	Citrullus lanatus	W1772	CIT_0047	3			
+CIT_0083	Citrullus lanatus	JinMiTongF	CIT_0045	90			
+CIT_0084	Citrullus lanatus	97103	CIT_0045	90			
+CIT_0085	Citrullus lanatus	JingX1M	CIT_0045	90			
+CIT_0086	Citrullus lanatus	JingX1F	CIT_0045	90			
+CIT_0087	Citrullus lanatus	HongHPM	CIT_0045	90			
+CIT_0088	Citrullus lanatus	FengGuangMGai	CIT_0045	90			
+CIT_0089	Citrullus lanatus	SugarleeHeiZ	CIT_0045	90			
+CIT_0090	Citrullus lanatus	BVRC635688	CIT_0045	90			
+CIT_0091	Citrullus lanatus	Congo	CIT_0045	90			
+CIT_0092	Citrullus lanatus	PI 629105	CIT_0045	90			
+CIT_0093	Citrullus lanatus	PI 635713	CIT_0045	90			
+CIT_0094	Citrullus lanatus	C2	CIT_0045	90			
+CIT_0095	Citrullus lanatus	PI 556994	CIT_0045	90			
+CIT_0096	Citrullus lanatus	PI 635586	CIT_0096	1			
+CIT_0097	Citrullus lanatus	AngDaMu	CIT_0045	90			
+CIT_0098	Citrullus lanatus	BHuangPHR	CIT_0045	90			
+CIT_0099	Citrullus lanatus	L600ChangH	CIT_0045	90			
+CIT_0100	Citrullus lanatus	21TJS5	CIT_0045	90			
+CIT_0101	Citrullus lanatus	21TJS4	CIT_0045	90			
+CIT_0102	Citrullus lanatus	21TJS3	CIT_0045	90			
+CIT_0103	Citrullus lanatus	21TJS2	CIT_0045	90			
+CIT_0104	Citrullus lanatus	21TJS1	CIT_0045	90			
+CIT_0105	Citrullus lanatus	XYY	CIT_0045	90			
+CIT_0106	Citrullus lanatus	JXM	CIT_0045	90			
+CIT_0107	Citrullus lanatus	KQH	CIT_0045	90			
+CIT_0108	Citrullus lanatus	QM4kM	CIT_0045	90			
+CIT_0109	Citrullus lanatus	SugarleeXZ	CIT_0109	1			
+CIT_0110	Citrullus lanatus	LiangLvHP	CIT_0045	90			
+CIT_0111	Citrullus lanatus	KLL	CIT_0045	90			
+CIT_0112	Citrullus lanatus	YuanHeiGY	CIT_0045	90			
+CIT_0113	Citrullus lanatus	TuoHuangPGY	CIT_0045	90			
+CIT_0114	Citrullus lanatus	YuanHuPiGY	CIT_0045	90			
+CIT_0115	Citrullus lanatus	BX-5	CIT_0045	90			
+CIT_0116	Citrullus lanatus	JLF	CIT_0045	90			
+CIT_0117	Citrullus lanatus	XueCheng	CIT_0045	90			
+CIT_0118	Citrullus lanatus	ZouHT	CIT_0045	90			
+CIT_0119	Citrullus lanatus	L1000M	CIT_0045	90			
+CIT_0120	Citrullus lanatus	KPingGuo	CIT_0045	90			
+CIT_0121	Citrullus lanatus	TWFGai	CIT_0081	3			
+CIT_0122	Citrullus lanatus	T2	CIT_0045	90			
+CIT_0123	Citrullus lanatus	YiXuanR	CIT_0045	90			
+CIT_0124	Citrullus lanatus	YangFHeZi	CIT_0045	90			
+CIT_0125	Citrullus lanatus	XM1	CIT_0045	90			
+CIT_0126	Citrullus lanatus	YangFHeiZi	CIT_0045	90			
+CIT_0127	Citrullus lanatus	KaLuoLin	CIT_0045	90			
+CIT_0128	Citrullus lanatus	TWH264	CIT_0045	90			
+CIT_0129	Citrullus lanatus	QHYH	CIT_0045	90			
+CIT_0130	Citrullus lanatus	XMF	CIT_0045	90			
+CIT_0131	Citrullus lanatus	XMFGai	CIT_0045	90			
+CIT_0132	Citrullus lanatus	SunJCM	CIT_0045	90			
+CIT_0133	Citrullus lanatus	JCFG-1	CIT_0045	90			
+CIT_0134	Citrullus lanatus	JC5FGai	CIT_0045	90			
+CIT_0135	Citrullus lanatus	LvWangTuo	CIT_0045	90			
+CIT_0136	Citrullus lanatus	W1831	CIT_0136	1			
+CIT_0137	Citrullus lanatus	W1841	CIT_0137	1			
+CIT_0138	Citrullus lanatus	BVRC248178	CIT_0138	1			
+CIT_0139	Citrullus lanatus	BVRC189317	CIT_0139	1			
+CIT_0140	Citrullus lanatus	12SY632	CIT_0140	1			
+CIT_0141	Citrullus lanatus	12SY630	CIT_0141	1			
+CIT_0142	Citrullus lanatus	PI 164687	CIT_0142	1			
+CIT_0143	Citrullus lanatus	SANBAI	CIT_0058	3			
+CIT_0144	Citrullus lanatus	HBJ	CIT_0144	1			
+CIT_0145	Citrullus lanatus	AKKZW	CIT_0145	1			
+CIT_0146	Citrullus lanatus	RussianNo.3	CIT_0146	2			
+CIT_0147	Citrullus lanatus	PI 593368	CIT_0045	90			
+CIT_0148	Citrullus lanatus	WP57Bao	CIT_0045	90			
+CIT_0149	Citrullus lanatus	WDM	CIT_0045	90			
+CIT_0150	Citrullus lanatus	WCZ	CIT_0146	2			
+CIT_0151	Citrullus lanatus	USVL608	CIT_0151	1			
+CIT_0152	Citrullus lanatus	USVL585	CIT_0152	1			
+CIT_0153	Citrullus lanatus	USVL313	CIT_0153	1			
+CIT_0154	Citrullus lanatus	USVL255	CIT_0154	1			
+CIT_0155	Citrullus lanatus	TDM	CIT_0045	90			
+CIT_0156	Citrullus lanatus	PI 635730	CIT_0045	90			
+CIT_0157	Citrullus lanatus	Sy904304	CIT_0045	90			
+CIT_0158	Citrullus lanatus	PI 665007	CIT_0045	90			
+CIT_0159	Citrullus lanatus	SSDL	CIT_0045	90			
+CIT_0160	Citrullus lanatus	BVRC526233	CIT_0160	1			
+CIT_0161	Citrullus lanatus	PI 481871	CIT_0161	1			
+CIT_0162	Citrullus lanatus	BVRC254622	CIT_0162	1			
+CIT_0163	Citrullus lanatus	MeiGHuaPChengR	CIT_0045	90			
+CIT_0164	Citrullus lanatus	BVRC179878	CIT_0164	1			
+CIT_0165	Citrullus lanatus	MeiDuF	CIT_0045	90			
+CIT_0166	Citrullus lanatus	L600GY	CIT_0045	90			
+CIT_0167	Citrullus lanatus	KWS	CIT_0045	90			
+CIT_0168	Citrullus lanatus	KCCJ	CIT_0045	90			
+CIT_0169	Citrullus lanatus	PI 600903	CIT_0045	90			
+CIT_0170	Citrullus lanatus	JX2	CIT_0045	90			
+CIT_0171	Citrullus lanatus	JLM	CIT_0045	90			
+CIT_0172	Citrullus lanatus	302	CIT_0045	90			
+CIT_0173	Citrullus lanatus	ArkaManik	CIT_0045	90			
+CIT_0174	Citrullus lanatus	21TJS6	CIT_0045	90			
+CIT_0175	Citrullus lanatus	L600M	CIT_0045	90			
+CIT_0176	Citrullus lanatus	YuanHuangPGY	CIT_0045	90			
+CIT_0177	Citrullus lanatus	TWF	CIT_0081	3			
+CIT_0178	Citrullus lanatus	ZhangHuPi	CIT_0045	90			
+CIT_0179	Citrullus lanatus	MeiDuM	CIT_0045	90			
+CIT_0180	Citrullus mucosospermus	PI537277	CIT_0180	1			
+CIT_0181	Citrullus mucosospermus	USVL531	CIT_0002	2			
+CIT_0182	Citrullus mucosospermus	PI 595203	CIT_0182	2			
+CIT_0183	Citrullus mucosospermus	PI 532732	CIT_0183	2			
+CIT_0184	Citrullus mucosospermus	PI 595203	CIT_0182	2			
+CIT_0185	Citrullus mucosospermus	PI 560014	CIT_0185	1			
+CIT_0186	Citrullus mucosospermus	PI 532732	CIT_0183	2			
+CIT_0187	Citrullus mucosospermus	PI 494532	CIT_0187	1			
+CIT_0188	Citrullus mucosospermus	BVRC254740	CIT_0188	1			
+CIT_0189	Citrullus mucosospermus	PI 186975	CIT_0189	1			
+CIT_0190	Citrullus mucosospermus	PI 186489	CIT_0190	1			
+CIT_0191	Citrullus mucosospermus	PI 164248	CIT_0191	1			
+CIT_0192	Citrullus naudinianus	PI 596694M	CIT_0192	1			
+CIT_0193	Citrullus naudinianus	Cn3/PI596694	CIT_0193	1			
+CIT_0194	Citrullus rehmii	PI 670011	CIT_0194	2			
+CIT_0195	Citrullus rehmii	PI 670011	CIT_0194	2			

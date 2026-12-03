@@ -1,0 +1,89 @@
+id	species	material	dup_rep	dup_group_size	seed_label	inferred_subpop	knn
+TOM_0830	Solanum arcanum	LA2157	TOM_0830	1			
+TOM_0831	Solanum cheesmaniae	LA0166	TOM_0831	2			
+TOM_0832	Solanum cheesmaniae	wild	TOM_0831	2			
+TOM_0833	Solanum chilense	LA1972	TOM_0833	1			
+TOM_0834	Solanum chilense	wild	TOM_0834	1			
+TOM_0835	Solanum chmielewskii	wild	TOM_0835	1			
+TOM_0836	Solanum corneliomulleri	wild	TOM_0836	1			
+TOM_0837	Solanum galapagense	LA0483	TOM_0837	1			
+TOM_0838	Solanum galapagense	wild	TOM_0838	1			
+TOM_0839	Solanum habrochaites	wild	TOM_0839	1			
+TOM_0840	Solanum lycopersicoides	LA2951	TOM_0840	1			
+TOM_0841	Solanum lycopersicoides	wild	TOM_0841	1			
+TOM_0842	Solanum lycopersicum	Tao Lin	TOM_0842	9			
+TOM_0843	Solanum lycopersicum	PP	TOM_0843	1			
+TOM_0844	Solanum lycopersicum	BGV006232	TOM_0844	2			
+TOM_0845	Solanum lycopersicum	BGV008042	TOM_0845	2			
+TOM_0846	Solanum lycopersicum	BGV008108	TOM_0846	2			
+TOM_0847	Solanum lycopersicum	BGV006768	TOM_0847	2			
+TOM_0848	Solanum lycopersicum	BGV008189	TOM_0848	2			
+TOM_0850	Solanum lycopersicum	EA00940	TOM_0850	2			
+TOM_0851	Solanum lycopersicum	EA01037	TOM_0851	2			
+TOM_0852	Solanum lycopersicum	EA01049	TOM_0852	2			
+TOM_0853	Solanum lycopersicum	EA01640	TOM_0853	2			
+TOM_0854	Solanum lycopersicum	Fla.8059	TOM_0854	2			
+TOM_0855	Solanum lycopersicum	LA1090	TOM_0855	2			
+TOM_0856	Solanum lycopersicum	LA2706	TOM_0856	2			
+TOM_0857	Solanum lycopersicum	LYC3153	TOM_0857	2			
+TOM_0858	Solanum lycopersicum	TR00023	TOM_0858	2			
+TOM_0860	Solanum lycopersicum	Heinz 1706	TOM_0842	9			
+TOM_0861	Solanum lycopersicum	I-3	TOM_0861	1			
+TOM_0862	Solanum lycopersicum	Micro-Tom	TOM_0891	3			
+TOM_0863	Solanum lycopersicum	Heniz1706	TOM_0842	9			
+TOM_0864	Solanum lycopersicum	BGV008108	TOM_0846	2			
+TOM_0865	Solanum lycopersicum	BGV008042	TOM_0845	2			
+TOM_0866	Solanum lycopersicum	BGV006768	TOM_0847	2			
+TOM_0867	Solanum lycopersicum	BGV006232	TOM_0844	2			
+TOM_0868	Solanum lycopersicum	EA00488	TOM_0868	1			
+TOM_0869	Solanum lycopersicum	BGV008189	TOM_0848	2			
+TOM_0870	Solanum lycopersicum	EA01640	TOM_0853	2			
+TOM_0871	Solanum lycopersicum	EA01049	TOM_0852	2			
+TOM_0872	Solanum lycopersicum	LA2706	TOM_0856	2			
+TOM_0873	Solanum lycopersicum	LA1090	TOM_0855	2			
+TOM_0874	Solanum lycopersicum	Fla.8059	TOM_0854	2			
+TOM_0875	Solanum lycopersicum	EA01037	TOM_0851	2			
+TOM_0876	Solanum lycopersicum	EA00940	TOM_0850	2			
+TOM_0877	Solanum lycopersicum	TR00023	TOM_0858	2			
+TOM_0878	Solanum lycopersicum	LYC3153	TOM_0857	2			
+TOM_0879	Solanum lycopersicum	M82	TOM_0879	2			
+TOM_0880	Solanum lycopersicum	Micro-Tom	TOM_0891	3			
+TOM_0881	Solanum lycopersicum	VF36-C28	TOM_0842	9			
+TOM_0882	Solanum lycopersicum	VF36	TOM_0842	9			
+TOM_0883	Solanum lycopersicum	TS-9	TOM_0842	9			
+TOM_0884	Solanum lycopersicum	TS-60	TOM_0842	9			
+TOM_0885	Solanum lycopersicum	M82	TOM_0879	2			
+TOM_0886	Solanum lycopersicum	TS-623	TOM_0886	1			
+TOM_0887	Solanum lycopersicum	Heiz_1706	TOM_0842	9			
+TOM_0888	Solanum lycopersicum	M82	TOM_0888	1			
+TOM_0889	Solanum lycopersicum	Moneyberg-TMV	TOM_0889	1			
+TOM_0890	Solanum lycopersicum		TOM_0890	1			
+TOM_0891	Solanum lycopersicum	Micro-Tom	TOM_0891	3			
+TOM_0892	Solanum lycopersicum	Sweet-100	TOM_0892	1			
+TOM_0894	Solanum lycopersicum complex (TGG)	BGV006865	TOM_0894	1			
+TOM_0897	Solanum lycopersicum complex (TGG)	Brandywine	TOM_0897	1			
+TOM_0899	Solanum lycopersicum complex (TGG)	EA00990	TOM_0899	1			
+TOM_0901	Solanum lycopersicum complex (TGG)	Floradade	TOM_0901	1			
+TOM_0902	Solanum lycopersicum complex (TGG)	LA2093	TOM_0902	3			
+TOM_0909	Solanum lycopersicum complex (TGG)	SL5.0	TOM_0842	9			
+TOM_0939	Solanum neorickii	LA2133	TOM_0939	1			
+TOM_0940	Solanum neorickii	wild	TOM_0940	1			
+TOM_0941	Solanum pennellii	LA0716	TOM_0941	2			
+TOM_0942	Solanum pennellii	wild	TOM_0941	2			
+TOM_0943	Solanum pennellii		TOM_0943	1			
+TOM_0944	Solanum peruvianum	wild	TOM_0944	1			
+TOM_0945	Solanum pimpinellifolium	BGV006336	TOM_0945	2			
+TOM_0947	Solanum pimpinellifolium	BGV007109	TOM_0947	2			
+TOM_0948	Solanum pimpinellifolium	LA1237	TOM_0948	2			
+TOM_0949	Solanum pimpinellifolium	LA1589	TOM_0949	2			
+TOM_0951	Solanum pimpinellifolium	LA2093	TOM_0902	3			
+TOM_0952	Solanum pimpinellifolium	BGV007109	TOM_0947	2			
+TOM_0953	Solanum pimpinellifolium	BGV006336	TOM_0945	2			
+TOM_0954	Solanum pimpinellifolium	BGV006454	TOM_0954	1			
+TOM_0955	Solanum pimpinellifolium	LA1589	TOM_0949	2			
+TOM_0956	Solanum pimpinellifolium	LA1237	TOM_0948	2			
+TOM_0957	Solanum pimpinellifolium	LA1589	TOM_0957	1			
+TOM_0958	Solanum pimpinellifolium	LA1589	TOM_0958	1			
+TOM_0959	Solanum pimpinellifolium	wild	TOM_0902	3			
+TOM_0960	Solanum pimpinellifolium	LA1246	TOM_0960	1			
+TOM_0961	Solanum pimpinellifolium	LA1670	TOM_0961	1			

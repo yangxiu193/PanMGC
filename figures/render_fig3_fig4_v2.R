@@ -48,6 +48,7 @@ theme_nature <- function(base_size = 9.8) {
 # ==============================================================================
 dom <- read_tsv(file.path(DATA_DIR, "fig3_domestication_volcano.tsv"), show_col_types = FALSE) %>%
   mutate(
+    direction = ifelse(direction == "UP_Canalized", "UP_Elevated", direction),
     neg_fdr = pmin(-log10(pmax(fdr, 1e-15)), 15),
     delta_pct = delta_intact * 100,
     short_id = gsub("^PMGC_|^CTRL_", "", locus_id),
@@ -82,11 +83,11 @@ p3a <- ggplot(dom, aes(x = delta_pct, y = neg_fdr)) +
     show.legend = FALSE
   ) +
   scale_color_manual(
-    values = c("DOWN_Dismantled" = "#0055D4", "Neutral" = "#94A3B8", "UP_Canalized" = "#E6194B"),
-    labels = c("DOWN_Dismantled" = "Dismantled (22)", "Neutral" = "Neutral", "UP_Canalized" = "Canalized (40)"),
+    values = c("DOWN_Dismantled" = "#0055D4", "Neutral" = "#94A3B8", "UP_Elevated" = "#E6194B"),
+    labels = c("DOWN_Dismantled" = "Crop-Decreased (22)", "Neutral" = "Neutral", "UP_Elevated" = "Crop-Elevated (40)"),
     name = NULL
   ) +
-  scale_fill_manual(values = c("DOWN_Dismantled" = "#0055D4", "UP_Canalized" = "#E6194B")) +
+  scale_fill_manual(values = c("DOWN_Dismantled" = "#0055D4", "UP_Elevated" = "#E6194B")) +
   scale_shape_manual(values = c(16, 17, 15, 18, 8, 3, 7), name = NULL) +
   scale_x_continuous(limits = c(-106, 108)) +
   scale_y_continuous(limits = c(-0.4, 17.4)) +
@@ -149,21 +150,22 @@ p3b <- ggplot() +
       "Wild_Partial"  = "#D9048E"
     ),
     labels = c("Anchor" = "Anchor", "Intact_Enzyme" = "Intact Enzyme",
-               "LoF_Enzyme" = "Fixed Nonsense LoF", "Wild_Partial" = "Segregating PAV"),
+               "LoF_Enzyme" = "Nonsense LoF", "Wild_Partial" = "Segregating PAV"),
     name = NULL,
     guide = guide_legend(nrow = 1)
   ) +
   scale_y_continuous(breaks = c(1.0, 2.0), labels = c("Crop", "Wild"), limits = c(0.65, 2.35)) +
-  labs(x = "Syntenic Physical Window (Anchors + Core Cluster)", y = NULL) +
+  labs(x = "Ordered Syntenic Gene Track (Anchors + Core Cluster; Not to Physical Scale)", y = NULL) +
   theme_nature() +
   theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(), axis.line.x = element_blank())
 
 # Panel 3c: Smooth Alluvial State-Transition Flows (Wild -> Domesticated across DOWN vs UP Cohorts)
 sh <- read_tsv(file.path(DATA_DIR, "fig3_showcase_haplotypes.tsv"), show_col_types = FALSE) %>%
+  mutate(direction = ifelse(direction == "UP_Canalized", "UP_Elevated", direction)) %>%
   group_by(direction, population, state) %>%
   summarise(mean_pct = mean(fraction) * 100, .groups = "drop") %>%
   mutate(
-    cohort = ifelse(direction == "UP_Canalized", "UP Cohort (n = 40)", "DOWN Cohort (n = 22)"),
+    cohort = ifelse(direction == "UP_Elevated", "Crop-Elevated (n = 40)", "Crop-Decreased (n = 22)"),
     population = factor(population, levels = c("Wild", "Domesticated"), labels = c("Wild", "Crop")),
     state = factor(state, levels = c("intact", "lof", "partial", "absent"))
   )

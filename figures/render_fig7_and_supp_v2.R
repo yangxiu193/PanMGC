@@ -92,7 +92,7 @@ sel_plot <- sel %>%
   mutate(
     reg_short = factor(selection_regime,
       levels = c("Purified_Canalized_MGC", "Syntenic_Flank_Anchor", "Polymorphic_Relaxed_MGC"),
-      labels = c("Canalized\nMGC", "Syntenic\nFlank", "Relaxed\nMGC")
+      labels = c("High-Int.\nMGC", "Syntenic\nFlank", "Relaxed\nMGC")
     ),
     omega_cap = pmin(dnds_omega, 1.22)
   )
@@ -108,10 +108,10 @@ p7b <- ggplot(sel_plot, aes(x = reg_short, y = omega_cap, fill = reg_short, colo
   ggforce::geom_sina(size = 0.75, alpha = 0.45, maxwidth = 0.48, show.legend = FALSE) +
   geom_boxplot(width = 0.18, fill = "white", color = "#0F172A", outlier.shape = NA, linewidth = 0.42, show.legend = FALSE) +
   annotate("text", x = 2.0, y = 1.29,
-           label = sprintf("Canalized vs Relaxed dN/dS P = %.3f\nSweep ROD vs Flank P = 0.019", wt_sel$p.value),
+           label = sprintf("High-Int. vs Relaxed dN/dS P = %.3f\nSweep ROD vs Flank P = 0.019", wt_sel$p.value),
            fontface = "bold", size = 2.55, color = "#0F172A", lineheight = 0.92) +
-  scale_fill_manual(values = c("Canalized\nMGC" = "#00A86B", "Syntenic\nFlank" = "#0066FF", "Relaxed\nMGC" = "#FF7F00")) +
-  scale_color_manual(values = c("Canalized\nMGC" = "#00A86B", "Syntenic\nFlank" = "#0066FF", "Relaxed\nMGC" = "#FF7F00")) +
+  scale_fill_manual(values = c("High-Int.\nMGC" = "#00A86B", "Syntenic\nFlank" = "#0066FF", "Relaxed\nMGC" = "#FF7F00")) +
+  scale_color_manual(values = c("High-Int.\nMGC" = "#00A86B", "Syntenic\nFlank" = "#0066FF", "Relaxed\nMGC" = "#FF7F00")) +
   scale_y_continuous(limits = c(0, 1.36)) +
   labs(x = NULL, y = "Coding Selection Ratio (dN/dS)") +
   theme_nature() +
@@ -195,10 +195,10 @@ p7d <- ggplot(te_sub, aes(x = fold_vs_intact, y = reorder(te_short, fold_vs_inta
   labs(x = "Flanking TE Enrichment vs Conserved Intact (Fold)", y = NULL) +
   theme_nature()
 
-# Panel 7e: Verified Official EBI AlphaFold2 Active-Site Docking & Allelic Truncation (OsTBT2 & OsBAHD_42480)
+# Panel 7e: Verified Official EBI AlphaFold2 Active-Site Docking & Superimposed Allelic Truncation (OsTBT2 & OsBAHD_42480)
 p7e_lvls <- c(
   "OsTBT2 (AF-Q2R0J4, LOC_Os11g42370)\n+ N-Cinnamoyl Serotonin (-9.03 kcal/mol, His155 2.96 Å)",
-  "OsBAHD_42480 (LOC_Os11g42480)\nWild 468 aa (AF-A0A0E0J4X9) vs Nip 182 aa (AF-A0A0N7KTA0)"
+  "OsBAHD_42480 (LOC_Os11g42480) Superposition\nWild 468 aa (AF-A0A0E0J4X9) vs Nip 182 aa (AF-A0A0N7KTA0)"
 )
 
 st_main <- st3d %>%
@@ -214,17 +214,26 @@ st_main <- st3d %>%
     fold_domain = case_when(
       protein == "Ric016_BAHD_42480" & res_idx > 182 ~ "Excised C-Domain (183-468)",
       plddt < 70                                     ~ "Flexible Loop (<70)",
-      TRUE                                           ~ "Intact / Retained Core"
+      TRUE                                           ~ "Intact / Wild Core"
     )
   )
 
+st_nip182 <- st3d %>%
+  filter(protein == "Ric016_BAHD_42480_Nip182") %>%
+  mutate(panel_lbl = factor(p7e_lvls[2], levels = p7e_lvls))
+
 dock_main <- dock3d %>%
-  filter(protein == "Ric016_OsTBT2") %>%
+  filter(protein == "Ric016_OsTBT2", ligand == "N_Cinnamoyl_Serotonin") %>%
   mutate(panel_lbl = factor(p7e_lvls[1], levels = p7e_lvls))
 
 p7e <- ggplot(st_main, aes(x = x_angstrom, y = y_angstrom)) +
   geom_path(aes(group = protein), color = "#0F172A", linewidth = 1.25, alpha = 0.62) +
   geom_path(aes(color = fold_domain, group = protein), linewidth = 0.85, alpha = 0.94) +
+  geom_path(
+    data = st_nip182,
+    aes(x = x_angstrom, y = y_angstrom, color = "Nip 182-aa Model (AF-A0A0N7KTA0)", group = protein),
+    linewidth = 0.78, linetype = "21", alpha = 0.96
+  ) +
   geom_point(
     data = dock_main,
     aes(x = x_angstrom, y = y_angstrom, fill = "Docked Ligand"),
@@ -238,9 +247,10 @@ p7e <- ggplot(st_main, aes(x = x_angstrom, y = y_angstrom)) +
   facet_wrap(~ panel_lbl, scales = "free") +
   scale_color_manual(
     values = c(
-      "Intact / Retained Core"     = "#0066FF",
-      "Excised C-Domain (183-468)" = "#FF7F00",
-      "Flexible Loop (<70)"        = "#94A3B8"
+      "Intact / Wild Core"               = "#0066FF",
+      "Nip 182-aa Model (AF-A0A0N7KTA0)" = "#00A86B",
+      "Excised C-Domain (183-468)"       = "#FF7F00",
+      "Flexible Loop (<70)"              = "#94A3B8"
     ),
     name = NULL,
     guide = guide_legend(nrow = 2, order = 1)
@@ -254,7 +264,7 @@ p7e <- ggplot(st_main, aes(x = x_angstrom, y = y_angstrom)) +
   theme_nature(base_size = 8.9) +
   theme(
     strip.text = element_text(face = "bold", color = "white", size = 7.25, lineheight = 0.94),
-    legend.text = element_text(size = 7.4)
+    legend.text = element_text(size = 7.2)
   )
 
 top_row <- p7a | p7b | p7c
@@ -390,9 +400,9 @@ sf2a <- ggplot(sel_plot, aes(x = reg_short, y = log2(pmax(diversity_ratio_rod, 0
   geom_violin(alpha = 0.36, trim = TRUE, show.legend = FALSE) +
   ggforce::geom_sina(size = 0.85, alpha = 0.50, maxwidth = 0.45, show.legend = FALSE) +
   geom_boxplot(width = 0.16, fill = "white", color = "#0F172A", outlier.shape = NA, show.legend = FALSE) +
-  annotate("text", x = 1.5, y = 6.2, label = "Canalized vs Flank ROD P = 0.019", fontface = "bold", size = 2.8, color = "#0F172A") +
-  scale_fill_manual(values = c("Canalized\nMGC" = "#00A86B", "Syntenic\nFlank" = "#0066FF", "Relaxed\nMGC" = "#FF7F00")) +
-  scale_color_manual(values = c("Canalized\nMGC" = "#00A86B", "Syntenic\nFlank" = "#0066FF", "Relaxed\nMGC" = "#FF7F00")) +
+  annotate("text", x = 1.5, y = 6.2, label = "High-Int. vs Flank ROD P = 0.019", fontface = "bold", size = 2.8, color = "#0F172A") +
+  scale_fill_manual(values = c("High-Int.\nMGC" = "#00A86B", "Syntenic\nFlank" = "#0066FF", "Relaxed\nMGC" = "#FF7F00")) +
+  scale_color_manual(values = c("High-Int.\nMGC" = "#00A86B", "Syntenic\nFlank" = "#0066FF", "Relaxed\nMGC" = "#FF7F00")) +
   labs(x = NULL, y = "log2(Wild+Landrace / Cultivar Diversity)") +
   theme_nature()
 
@@ -417,9 +427,9 @@ sf2b <- ggplot(sel_plot, aes(x = dnds_omega, y = hudson_fst)) +
   geom_point(data = sel_cent, aes(x = mx, y = my, color = reg_short),
              shape = 23, size = 4.2, fill = "white", stroke = 1.2, show.legend = FALSE) +
   annotate("text", x = 0.92, y = 0.68,
-           label = "Diamonds = Regime Centroids\nRelaxed FST = 0.092 vs Canalized 0.055",
+           label = "Diamonds = Regime Centroids\nRelaxed FST = 0.092 vs High-Int. 0.055",
            size = 2.6, fontface = "bold", color = "#0F172A", lineheight = 0.94) +
-  scale_color_manual(values = c("Canalized\nMGC" = "#00A86B", "Syntenic\nFlank" = "#0066FF", "Relaxed\nMGC" = "#FF7F00"), name = NULL) +
+  scale_color_manual(values = c("High-Int.\nMGC" = "#00A86B", "Syntenic\nFlank" = "#0066FF", "Relaxed\nMGC" = "#FF7F00"), name = NULL) +
   scale_x_continuous(limits = c(0, 1.48), expand = c(0.01, 0)) +
   scale_y_continuous(limits = c(0, 0.76), expand = c(0.02, 0)) +
   labs(x = "Coding dN/dS (omega)", y = "Population Differentiation (Hudson FST)") +
@@ -485,7 +495,7 @@ sf3b <- ggplot(epig_grp, aes(x = k27_tier, y = log2(mean_tpm + 1), fill = k27_ti
   ggforce::geom_sina(size = 1.25, alpha = 0.72, maxwidth = 0.42, show.legend = FALSE) +
   geom_boxplot(width = 0.16, fill = "white", color = "#0F172A", outlier.shape = NA, show.legend = FALSE) +
   annotate("text", x = 1.5, y = 8.25,
-           label = sprintf("Nipponbare Polycomb Repression P = %.3f", wt_k27$p.value),
+           label = sprintf("Nipponbare H3K27me3 Island vs Unmarked P = %.3f", wt_k27$p.value),
            fontface = "bold", size = 2.85, color = "#4C1D95") +
   scale_fill_manual(values = c("H3K27me3 Island (>=50%)" = "#7B2CBF", "Low/Unmarked (<50%)" = "#00A86B")) +
   scale_color_manual(values = c("H3K27me3 Island (>=50%)" = "#7B2CBF", "Low/Unmarked (<50%)" = "#00A86B")) +
@@ -508,6 +518,7 @@ sf4_lvls <- c(
 )
 
 st_gal <- st3d %>%
+  filter(protein != "Ric016_BAHD_42480_Nip182") %>%
   mutate(
     prot_lbl = factor(
       recode(protein,
@@ -522,6 +533,7 @@ st_gal <- st3d %>%
   )
 
 dock_gal <- dock3d %>%
+  filter(!(protein == "Ric016_OsTBT2" & ligand != "N_Cinnamoyl_Serotonin")) %>%
   mutate(
     prot_lbl = factor(
       recode(protein,

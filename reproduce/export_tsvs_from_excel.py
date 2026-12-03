@@ -20,6 +20,7 @@ SHEET_TO_TSV = {
     ("Source_Data.xlsx", "Fig_3d"): "analysis/figure_data/fig3_rice_gj_xi_divergence.tsv",
     ("Source_Data.xlsx", "Fig_4a_4c"): "analysis/figure_data/fig4_ternary_12cx.tsv",
     ("Source_Data.xlsx", "Fig_4b"): "analysis/figure_data/fig4_subtelomere_te.tsv",
+    ("Source_Data.xlsx", "Fig_4_H1_Control"): "analysis/figure_data/fig4_single_gene_h1.tsv",
     ("Source_Data.xlsx", "Fig_5a"): "analysis/figure_data/fig5_bipartite_arcs.tsv",
     ("Source_Data.xlsx", "Fig_5b"): "analysis/figure_data/fig5_perm_null_10000.tsv",
     ("Source_Data.xlsx", "Fig_5c_Other3"): "analysis/results/multiomics_coexp_pairs.tsv",
@@ -36,9 +37,11 @@ SHEET_TO_TSV = {
     ("Source_Data.xlsx", "SuppFig_3b_EpigLoci"): "analysis/figure_data/fig7_epigenetic_loci.tsv",
     ("Source_Data.xlsx", "SuppFig_4_Summary"): "analysis/figure_data/fig7_structure_summary.tsv",
     ("Source_Data.xlsx", "Fig_7e_DockedPoses"): "analysis/figure_data/fig7_docked_ligands_3d.tsv",
+    ("Source_Data.xlsx", "Fig_7e_PocketAtoms"): "analysis/figure_data/fig7_pocket_atoms_3d.tsv",
     ("Source_Data.xlsx", "Fig_7e_DockSummary"): "analysis/figure_data/fig7_docking_affinity_summary.tsv",
     ("Supplementary_Data.xlsx", "SD1_Complex_Summary"): "analysis/figure_data/fig2_reference_blindspot.tsv",
     ("Supplementary_Data.xlsx", "SD9_Turnover_Regimes"): "analysis/results/all_turnover_regimes.tsv",
+    ("Supplementary_Data.xlsx", "SD17_Sensitivity_Checks"): "analysis/figure_data/fig3_sensitivity_checks.tsv",
 }
 
 

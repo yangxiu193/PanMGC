@@ -276,6 +276,7 @@ al_df <- read_tsv(file.path(DATA_DIR, "fig6_panbart20_allele_coupling.tsv"), sho
   )
 
 # Dynamically compute 38-locus equal-weighted stratified 10,000-permutation P & pooled MWU P
+RNGkind("Mersenne-Twister", "Inversion", "Rejection")
 set.seed(20261201)
 loc_split <- split(al_df, al_df$locus_id)
 obs_loc_diffs <- vapply(loc_split, function(d) {
@@ -298,7 +299,7 @@ p6d <- ggplot(al_df, aes(x = agrp, y = rel_pct, fill = agrp, color = agrp)) +
   ggforce::geom_sina(size = 1.15, alpha = 0.68, maxwidth = 0.44, show.legend = FALSE) +
   geom_boxplot(width = 0.16, fill = "white", color = "#0F172A", outlier.shape = NA, linewidth = 0.4, show.legend = FALSE) +
   annotate("text", x = 1.5, y = 104.5,
-           label = sprintf("Within-Locus +%0.1f%% (Perm P = %.1e)\nMWU P = %.2e (20 Cultivars)", obs_mean_6d, perm_p_6d, wt_6d$p.value),
+           label = sprintf("Within-Locus +%0.1f pp (Perm P = %.1e)\nMWU P = %.2e (20 Cultivars)", obs_mean_6d, perm_p_6d, wt_6d$p.value),
            fontface = "bold", size = 2.55, color = "#0F172A", lineheight = 0.92) +
   scale_fill_manual(values = c("Intact Allele" = "#00A86B", "Disrupted Allele" = "#FF7F00")) +
   scale_color_manual(values = c("Intact Allele" = "#00A86B", "Disrupted Allele" = "#FF7F00")) +

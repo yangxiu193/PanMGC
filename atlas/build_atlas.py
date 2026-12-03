@@ -231,7 +231,7 @@ def build():
                 c_fi = float(dc["crop_frac"])
                 fdr = float(dc["fdr"])
                 delta = round(float(dc["delta_intact"]) * 100, 1)
-                if dc["direction"] == "UP_Canalized":
+                if dc["direction"] in ("UP_Elevated", "UP_Canalized"):
                     traj = "Domestication UP"
                     n_up += 1
                 elif dc["direction"] == "DOWN_Dismantled":

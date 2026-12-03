@@ -1,0 +1,77 @@
+id	species	material	dup_rep	dup_group_size	seed_label	inferred_subpop	knn
+BAR_0001	Hordeum vulgare	10TJ18	BAR_0001	1			
+BAR_0002	Hordeum vulgare	Aizu_6	BAR_0002	2			
+BAR_0003	Hordeum vulgare	Akashinriki	BAR_0003	1			
+BAR_0004	Hordeum vulgare	Barke_V2	BAR_0004	1			
+BAR_0005	Hordeum vulgare	Bonus	BAR_0005	1			
+BAR_0006	Hordeum vulgare	Bowman	BAR_0006	1			
+BAR_0007	Hordeum vulgare	Chikurin_Ibaraki	BAR_0007	2			
+BAR_0008	Hordeum vulgare subsp. spontaneum	FT11_B1K-04-12	BAR_0008	1			
+BAR_0009	Hordeum vulgare subsp. spontaneum	FT144_B1K-33-13	BAR_0009	1			
+BAR_0010	Hordeum vulgare subsp. spontaneum	FT67_B1K-17-07	BAR_0010	1			
+BAR_0011	Hordeum vulgare subsp. spontaneum	FT880_F2327	BAR_0011	1			
+BAR_0012	Hordeum vulgare	Foma	BAR_0012	1			
+BAR_0013	Hordeum vulgare	Golden_Melon	BAR_0013	1			
+BAR_0014	Hordeum vulgare	Golden_Promise	BAR_0014	1			
+BAR_0015	Hordeum vulgare subsp. spontaneum	HID055	BAR_0015	1			
+BAR_0016	Hordeum vulgare subsp. spontaneum	HID101	BAR_0016	1			
+BAR_0017	Hordeum vulgare subsp. spontaneum	HID112XXI	BAR_0017	1			
+BAR_0018	Hordeum vulgare subsp. spontaneum	HID144	BAR_0018	1			
+BAR_0019	Hordeum vulgare subsp. spontaneum	HID249	BAR_0019	1			
+BAR_0020	Hordeum vulgare subsp. spontaneum	HID251	BAR_0020	1			
+BAR_0021	Hordeum vulgare subsp. spontaneum	HID357	BAR_0021	1			
+BAR_0022	Hordeum vulgare subsp. spontaneum	HID380	BAR_0022	1			
+BAR_0023	Hordeum vulgare subsp. spontaneum	HID84	BAR_0023	1			
+BAR_0024	Hordeum vulgare	HOR_10096	BAR_0024	1			
+BAR_0025	Hordeum vulgare	HOR_10350	BAR_0025	1			
+BAR_0026	Hordeum vulgare	HOR_10892	BAR_0026	1			
+BAR_0027	Hordeum vulgare	HOR_1168	BAR_0027	1			
+BAR_0028	Hordeum vulgare	HOR_12184	BAR_0028	1			
+BAR_0029	Hordeum vulgare subsp. spontaneum	HOR_12541	BAR_0029	1			
+BAR_0030	Hordeum vulgare	HOR_13594	BAR_0030	1			
+BAR_0031	Hordeum vulgare	HOR_13663	BAR_0031	1			
+BAR_0032	Hordeum vulgare	HOR_13821	BAR_0032	1			
+BAR_0033	Hordeum vulgare	HOR_13942	BAR_0033	1			
+BAR_0034	Hordeum vulgare	HOR_14061	BAR_0034	1			
+BAR_0035	Hordeum vulgare	HOR_14121	BAR_0035	1			
+BAR_0036	Hordeum vulgare	HOR_14273	BAR_0036	1			
+BAR_0037	Hordeum vulgare	HOR_1702	BAR_0037	1			
+BAR_0038	Hordeum vulgare	HOR_18321	BAR_0038	1			
+BAR_0039	Hordeum vulgare	HOR_19184	BAR_0039	1			
+BAR_0040	Hordeum vulgare	HOR_21256	BAR_0040	1			
+BAR_0041	Hordeum vulgare	HOR_21322	BAR_0041	1			
+BAR_0042	Hordeum vulgare	HOR_21595	BAR_0042	1			
+BAR_0043	Hordeum vulgare	HOR_21599	BAR_0043	1			
+BAR_0044	Hordeum vulgare	HOR_2180	BAR_0044	1			
+BAR_0045	Hordeum vulgare	HOR_2779	BAR_0045	1			
+BAR_0046	Hordeum vulgare	HOR_2830	BAR_0046	1			
+BAR_0047	Hordeum vulgare	HOR_3081	BAR_0047	1			
+BAR_0048	Hordeum vulgare	HOR_3365	BAR_0048	1			
+BAR_0049	Hordeum vulgare	HOR_3474	BAR_0049	1			
+BAR_0050	Hordeum vulgare	HOR_4224	BAR_0002	2			
+BAR_0051	Hordeum vulgare	HOR_495	BAR_0051	1			
+BAR_0052	Hordeum vulgare	HOR_6220	BAR_0052	1			
+BAR_0053	Hordeum vulgare	HOR_7172	BAR_0053	1			
+BAR_0054	Hordeum vulgare	HOR_7385	BAR_0054	1			
+BAR_0055	Hordeum vulgare	HOR_7552	BAR_0055	1			
+BAR_0056	Hordeum vulgare	HOR_8117	BAR_0056	1			
+BAR_0057	Hordeum vulgare	HOR_8148	BAR_0057	1			
+BAR_0058	Hordeum vulgare	HOR_9043	BAR_0058	1			
+BAR_0059	Hordeum vulgare	HOR_9972	BAR_0059	1			
+BAR_0060	Hordeum vulgare	Hockett	BAR_0060	1			
+BAR_0061	Hordeum vulgare	Igri	BAR_0061	1			
+BAR_0062	Hordeum vulgare	Maximus	BAR_0062	1			
+BAR_0063	Hordeum vulgare	Morex	BAR_0063	1			
+BAR_0064	Hordeum vulgare	OUN333	BAR_0064	1			
+BAR_0065	Hordeum vulgare	RGT_Planet	BAR_0065	1			
+BAR_0066	Hordeum vulgare subsp. spontaneum	WBDC078	BAR_0066	1			
+BAR_0067	Hordeum vulgare subsp. spontaneum	WBDC103	BAR_0067	1			
+BAR_0068	Hordeum vulgare subsp. spontaneum	WBDC133	BAR_0068	1			
+BAR_0069	Hordeum vulgare subsp. spontaneum	WBDC184	BAR_0069	1			
+BAR_0070	Hordeum vulgare subsp. spontaneum	WBDC199	BAR_0070	1			
+BAR_0071	Hordeum vulgare subsp. spontaneum	WBDC207	BAR_0071	1			
+BAR_0072	Hordeum vulgare subsp. spontaneum	WBDC237	BAR_0072	1			
+BAR_0073	Hordeum vulgare subsp. spontaneum	WBDC348	BAR_0073	1			
+BAR_0074	Hordeum vulgare subsp. spontaneum	WBDC349	BAR_0074	1			
+BAR_0075	Hordeum vulgare	ZDM01467	BAR_0075	1			
+BAR_0076	Hordeum vulgare	ZDM02064	BAR_0007	2			

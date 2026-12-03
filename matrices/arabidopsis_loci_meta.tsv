@@ -1,0 +1,80 @@
+locus_id	ref	ref_cluster	ref_type	chrom	start	end	n_members	n_assemblies_detected	n_clusters	types	domains	n_union_fams
+PMGC_arabidopsis_001	ATH_0001	CP002684.1.cluster012	lignan	CP002684.1	24490173	24518325	5	6	6	lignan	AMP-binding;Amino_oxidase;Dirigent	5
+PMGC_arabidopsis_002	ATH_0001	CP002684.1.cluster019	terpene	CP002685.1	10281890	10301688	3	6	7	terpene	Terpene_synth;Terpene_synth_C;adh_short_C2;p450	3
+PMGC_arabidopsis_003	ATH_0001	CP002684.1.cluster028	saccharide	CP002686.1	11394675	11541549	6	6	6	saccharide	Transferase;UDPGT_2	9
+PMGC_arabidopsis_004	ATH_0001	CP002684.1.cluster024	lignan-transporter_associated	CP002686.1	4449448	4500836	6	6	7	lignan;lignan-transporter_associated;transporter_associated-lignan	ABC_tran;Amino_oxidase;DIOX_N;Dirigent;p450	7
+PMGC_arabidopsis_005	ATH_0001	CP002684.1.cluster001	polyketide-alkaloid	CP002684.1	338538	363050	3	6	6	alkaloid-polyketide;polyketide-alkaloid	BBE;Chal_sti_synt_N;Epimerase;FAD_binding_4	3
+PMGC_arabidopsis_006	ATH_0001	CP002684.1.cluster031	saccharide	CP002686.1	19690729	19706417	4	6	7	saccharide	Dimerisation;Methyltransf_2;UDPGT_2;p450	6
+PMGC_arabidopsis_007	ATH_0001	CP002684.1.cluster047	terpene	CP002688.1	19417218	19464790	5	6	7	terpene	SQHop_cyclase_C;SQHop_cyclase_N;Transferase;p450	6
+PMGC_arabidopsis_008	ATH_0001	CP002684.1.cluster020	saccharide	CP002685.1	13487783	13523646	3	6	7	saccharide	Methyltransf_11;UDPGT_2	5
+PMGC_arabidopsis_009	ATH_0001	CP002684.1.cluster015	terpene	CP002684.1	29509605	29552207	6	6	7	terpene	2OG-FeII_Oxy;DIOX_N;Epimerase;SQHop_cyclase_C;p450;polyprenyl_synt	7
+PMGC_arabidopsis_010	ATH_0001	CP002684.1.cluster046	saccharide-terpene	CP002688.1	17997908	18015292	3	6	6	saccharide-terpene;terpene-saccharide	Glyco_hydro_1;Terpene_synth;p450	3
+PMGC_arabidopsis_011	ATH_0001	CP002684.1.cluster049	saccharide	CP002688.1	21907725	21923630	4	6	7	saccharide	Aminotran_1_2;DIOX_N;UDPGT_2	5
+PMGC_arabidopsis_012	ATH_0001	CP002684.1.cluster045	alkaloid	CP002688.1	17872100	17928269	5	6	7	alkaloid	BBE;Epimerase;FAD_binding_4;Methyltransf_11	6
+PMGC_arabidopsis_013	ATH_0001	CP002684.1.cluster009	alkaloid	CP002684.1	23249349	23267172	4	6	7	alkaloid	Amino_oxidase;Aminotran_1_2;Cu_amine_oxid;LTP_2	4
+PMGC_arabidopsis_014	ATH_0001	CP002684.1.cluster033	saccharide	CP002686.1	20766970	20807517	3	6	7	saccharide	2OG-FeII_Oxy;DIOX_N;GMC_oxred_C;Glycos_transf_2	3
+PMGC_arabidopsis_015	ATH_0001	CP002684.1.cluster050	putative	CP002688.1	25449517	25465057	5	6	7	putative	2OG-FeII_Oxy;Aminotran_3;DIOX_N;Transferase	6
+PMGC_arabidopsis_016	ATH_0001	CP002684.1.cluster026	fatty_acid	CP002686.1	8575268	8612559	3	6	6	fatty_acid	AMP-binding;Epimerase;Transferase	4
+PMGC_arabidopsis_017	ATH_0001	CP002684.1.cluster018	saccharide-terpene	CP002685.1	9874953	9905824	5	6	7	saccharide;saccharide-terpene;terpene-saccharide	Terpene_synth;UDPGT_2;p450	8
+PMGC_arabidopsis_018	ATH_0001	CP002684.1.cluster037	terpene	CP002687.1	10906508	10934212	4	6	7	terpene	Terpene_synth;Terpene_synth_C;p450	6
+PMGC_arabidopsis_019	ATH_0001	CP002684.1.cluster022	saccharide	CP002685.1	18336621	18385974	3	6	7	saccharide	Glyco_hydro_1;UbiA	3
+PMGC_arabidopsis_020	ATH_0001	CP002684.1.cluster035	saccharide-alkaloid	CP002687.1	8107405	8126202	3	6	7	alkaloid-saccharide;saccharide-alkaloid	AMP-binding;Bet_v_1;UDPGT_2	5
+PMGC_arabidopsis_021	ATH_0001	CP002684.1.cluster043	transporter_associated-fatty_acid-saccharide	CP002688.1	15102239	15222025	8	6	6	fatty_acid-saccharide-transporter_associated;saccharide-transporter_associated-fatty_acid;transporter_associated-fatty_acid-saccharide;transporter_associated-saccharide-fatty_acid	ADH_N_2;AMP-binding;MatE;Methyltransf_7;Transferase;UDPGT_2	8
+PMGC_arabidopsis_022	ATH_0001	CP002684.1.cluster034	alkaloid	CP002687.1	7287895	7322004	7	6	6	alkaloid;alkaloid-transporter_associated;transporter_associated-alkaloid	Cu_amine_oxid;Epimerase;p450	10
+PMGC_arabidopsis_023	ATH_0001	CP002684.1.cluster004	saccharide-alkaloid	CP002684.1	8498960	8528818	4	6	7	alkaloid-saccharide;saccharide-alkaloid	Acetyltransf_1;Bet_v_1;Glycos_transf_2;UDPGT_2	5
+PMGC_arabidopsis_024	ATH_0001	CP002684.1.cluster021	fatty_acid-alkaloid	CP002685.1	14666776	14709804	6	6	14	alkaloid;alkaloid-fatty_acid;fatty_acid-alkaloid	BBE;Epimerase;FAD_binding_4;FA_hydroxylase	8
+PMGC_arabidopsis_025	ATH_0001	CP002684.1.cluster038	fatty_acid-alkaloid	CP002687.1	11126151	11190575	7	6	7	alkaloid;alkaloid-fatty_acid;fatty_acid-alkaloid	BBE;FAD_binding_4;FA_hydroxylase;Methyltransf_11;adh_short	9
+PMGC_arabidopsis_026	ATH_0001	CP002684.1.cluster025	sesterterpene	CP002686.1	4862153	4889832	2	6	7	sesterterpene;terpene-sesterterpene	Terpene_synth;polyprenyl_synt	8
+PMGC_arabidopsis_027	ATH_0001	CP002684.1.cluster030	saccharide-terpene	CP002686.1	16504648	16533930	3	6	7	saccharide-terpene;terpene-saccharide	Glycos_transf_1;Lipoxygenase;SQHop_cyclase_C	3
+PMGC_arabidopsis_028	ATH_0001	CP002684.1.cluster017	saccharide	CP002685.1	9748955	9806603	6	6	7	putative;saccharide	Acetyltransf_1;Peptidase_S10;UDPGT_2	11
+PMGC_arabidopsis_029	ATH_0001	CP002684.1.cluster042	terpene	CP002688.1	14191711	14256015	6	6	6	terpene	Aminotran_1_2;Peptidase_S10;SQHop_cyclase_C;p450	6
+PMGC_arabidopsis_030	ATH_0001	CP002684.1.cluster036	saccharide-terpene	CP002687.1	8688322	8819349	10	6	6	saccharide-terpene;terpene-saccharide	ABC2_membrane;ABC_tran;Cellulose_synt;SQHop_cyclase_C;Transferase;UDPGT_2;p450	19
+PMGC_arabidopsis_031	ATH_0001	CP002684.1.cluster040	terpene	CP002688.1	8073363	8101282	3	6	6	terpene	Terpene_synth;Terpene_synth_C;Transferase	5
+PMGC_arabidopsis_032	ATH_0001	CP002684.1.cluster039	lignan-alkaloid	CP002687.1	12304246	12339715	4	6	7	alkaloid-lignan;lignan-alkaloid	Aminotran_1_2;Bet_v_1;Dirigent;UbiA	4
+PMGC_arabidopsis_033	ATH_0001	CP002684.1.cluster005	putative	CP002684.1	8639098	8677159	6	6	7	putative	Methyltransf_11;Transferase;adh_short	7
+PMGC_arabidopsis_034	ATH_0001	CP002684.1.cluster002	saccharide	CP002684.1	7886693	7926918	5	6	7	saccharide	ADH_N;ADH_zinc_N;DAHP_synth_2;UDPGT_2	7
+PMGC_arabidopsis_035	ATH_0001	CP002684.1.cluster044	lignan-terpene	CP002688.1	16988609	17063934	4	5	5	lignan-terpene;terpene;terpene-lignan	Dirigent;SQHop_cyclase_C;p450	6
+PMGC_arabidopsis_036	ATH_0001	CP002684.1.cluster016	putative	CP002684.1	30194951	30210643	3	5	6	putative	Aminotran_1_2;DIOX_N	3
+PMGC_arabidopsis_037	ATH_0001	CP002684.1.cluster048	putative	CP002688.1	21091163	21115902	3	5	5	putative	ADH_N;ADH_zinc_N;GMC_oxred_C;GMC_oxred_N;p450	6
+PMGC_arabidopsis_038	ATH_0001	CP002684.1.cluster011	saccharide	CP002684.1	24109752	24138679	4	4	5	saccharide	Methyltransf_11;UDPGT_2;p450	4
+PMGC_arabidopsis_039	ATH_0003	CM004359.1.cluster041	saccharide	CM004363.1	5577900	5628972	3	4	5	saccharide	ADH_N_2;Cellulose_synt;UDPGT_2	3
+PMGC_arabidopsis_040	ATH_0025	CM124019.1.cluster037	terpene	CM124022.1	9566155	9603042	4	4	4	terpene	DIOX_N;Terpene_synth;Terpene_synth_C	4
+PMGC_arabidopsis_041	ATH_0001	CP002684.1.cluster023	putative	CP002686.1	3199907	3256200	5	3	4	putative	Amino_oxidase;Lyase_aromatic;Peptidase_S10	5
+PMGC_arabidopsis_042	ATH_0001	CP002684.1.cluster032	putative	CP002686.1	19742830	19768368	3	3	3	putative	Lyase_aromatic;p450	3
+PMGC_arabidopsis_043	ATH_0025	CM124019.1.cluster002	putative	CM124019.1	2026716	2076411	3	3	3	putative	Aldo_ket_red;DIOX_N;ECH_2	3
+PMGC_arabidopsis_044	ATH_0001	CP002684.1.cluster013	putative	CP002684.1	26122233	26132934	2	2	2	putative	Methyltransf_11;p450	2
+PMGC_arabidopsis_045	ATH_0001	CP002684.1.cluster029	terpene-sesterterpene	CP002686.1	13032458	13079921	3	2	2	terpene-sesterterpene	Terpene_synth;p450;polyprenyl_synt	3
+PMGC_arabidopsis_046	ATH_0001	CP002684.1.cluster010	putative	CP002684.1	23294413	23343859	5	2	2	putative	AMP-binding;Aminotran_1_2;Epimerase;Methyltransf_2	5
+PMGC_arabidopsis_047	ATH_0003	CM004359.1.cluster021	putative	CM004360.1	18087859	18133792	4	2	3	putative	Abhydrolase_3;p450	4
+PMGC_arabidopsis_048	ATH_0004	CM032913.1.cluster086	saccharide	CM032924.1	11304113	11356581	5	2	2	saccharide	UDPGT_2;p450	5
+PMGC_arabidopsis_049	ATH_0004	CM032913.1.cluster077	fatty_acid-saccharide	CM032923.1	6158563	6205168	2	2	2	fatty_acid-saccharide;saccharide-fatty_acid	FA_desaturase_2;Glycos_transf_2	2
+PMGC_arabidopsis_050	ATH_0025	CM124019.1.cluster024	putative	CM124021.1	7005492	7066643	4	2	2	putative	Methyltransf_11;p450;polyprenyl_synt	4
+PMGC_arabidopsis_051	ATH_0025	CM124019.1.cluster009	terpene	CM124019.1	19716493	19719572	3	2	2	terpene	Terpene_synth;Terpene_synth_C	3
+PMGC_arabidopsis_052	ATH_0025	CM124019.1.cluster034	terpene	CM124022.1	7887303	7902486	3	2	2	terpene	Terpene_synth;Terpene_synth_C;p450	3
+PMGC_arabidopsis_053	ATH_0003	CM004359.1.cluster025	saccharide	CM004361.1	7592945	7613255	3	1	1	saccharide	2OG-FeII_Oxy;DIOX_N;Glyco_hydro_1	3
+PMGC_arabidopsis_054	ATH_0003	CM004359.1.cluster053	fatty_acid	CM004363.1	22804474	22819826	3	1	1	fatty_acid	CER1-like_C;Transferase	3
+PMGC_arabidopsis_055	ATH_0003	CM004359.1.cluster022	fatty_acid	CM004361.1	547041	565016	2	1	1	fatty_acid	FA_desaturase_2;FA_hydroxylase	2
+PMGC_arabidopsis_056	ATH_0003	CM004359.1.cluster007	terpene	CM004359.1	12156897	12174818	4	1	1	terpene	Terpene_synth;Terpene_synth_C;p450	4
+PMGC_arabidopsis_057	ATH_0003	CM004359.1.cluster040	saccharide-fatty_acid	CM004363.1	5296935	5326944	2	1	1	saccharide-fatty_acid	FA_desaturase_2;Glycos_transf_2	2
+PMGC_arabidopsis_058	ATH_0003	CM004359.1.cluster043	saccharide	CM004363.1	8414266	8430466	2	1	1	saccharide	DIOX_N;Glyco_hydro_1	2
+PMGC_arabidopsis_059	ATH_0004	CM032913.1.cluster057	putative	CM032918.1	18185189	18217462	5	1	1	putative	2OG-FeII_Oxy;DIOX_N	5
+PMGC_arabidopsis_060	ATH_0004	CM032913.1.cluster093	terpene	CM032925.1	12860059	12869783	2	1	1	terpene	PRISE;Prenyltransf	2
+PMGC_arabidopsis_061	ATH_0004	CM032913.1.cluster089	transporter_associated-saccharide	CM032924.1	17383565	17502839	5	1	1	transporter_associated-saccharide	ADH_N_2;MatE;Methyltransf_7;UDPGT_2	5
+PMGC_arabidopsis_062	ATH_0004	CM032913.1.cluster066	putative	CM032920.1	8178039	8231292	6	1	1	putative	SQS_PSY;p450;polyprenyl_synt	6
+PMGC_arabidopsis_063	ATH_0004	CM032913.1.cluster049	terpene	CM032917.1	23469722	23477444	2	1	1	terpene	PRISE;Prenyltransf	2
+PMGC_arabidopsis_064	ATH_0004	CM032913.1.cluster037	saccharide	CM032916.1	14405616	14445115	3	1	1	saccharide	Glyco_hydro_1;adh_short;p450	3
+PMGC_arabidopsis_065	ATH_0004	CM032913.1.cluster087	transporter_associated-saccharide	CM032924.1	11381258	11517416	8	1	1	transporter_associated-saccharide	ABC_tran;Cellulose_synt;Transferase;UDPGT_2;p450	8
+PMGC_arabidopsis_066	ATH_0004	CM032913.1.cluster081	saccharide	CM032924.1	5387381	5410407	3	1	1	saccharide	Dimerisation;Glyco_hydro_1;Methyltransf_2;adh_short	3
+PMGC_arabidopsis_067	ATH_0025	CM124019.1.cluster046	putative	CM124023.1	13940443	13966340	4	1	1	putative	AMP-binding;p450	4
+PMGC_arabidopsis_068	ATH_0025	CM124019.1.cluster029	putative	CM124021.1	16955196	16989173	4	1	1	putative	2OG-FeII_Oxy;DIOX_N;Transferase;p450	4
+PMGC_arabidopsis_069	ATH_0025	CM124019.1.cluster043	putative	CM124023.1	7775066	7816812	4	1	1	putative	HMGL-like;Peptidase_S10	4
+PMGC_arabidopsis_070	ATH_0026	CM126242.1.cluster008	terpene	CM126242.1	12203739	12223722	4	1	1	terpene	Terpene_synth;p450	4
+PMGC_arabidopsis_071	ATH_0026	CM126242.1.cluster046	terpene	CM126246.1	16035356	16078701	5	1	1	terpene	SQHop_cyclase_C;p450	5
+CTRL_arabidopsis_BGC0000669_MARNERAL	ATH_0001	control	control	CP002688.1	17023646	17057975	3			control		3
+CTRL_arabidopsis_BGC0000670_THALIANO	ATH_0001	control	control	CP002688.1	19428970	19461538	4			control		4
+CTRL_arabidopsis_BGC0001313_ARABIDIO	ATH_0001	control	control	CP002687.1	8721693	8813428	14			control		14
+CTRL_arabidopsis_BGC0001314_TIRUCALL	ATH_0001	control	control	CP002688.1	14195377	14225422	4			control		4
+CTRL_arabidopsis_BGC0001756_RETIGERA	ATH_0001	control	control	CP002686.1	4863631	4885945	6			control		6
+CTRL_arabidopsis_BGC0002397_ASTALLAT	ATH_0001	control	control	CP002686.1	13032458	13049009	2			control		2
+CTRL_arabidopsis_BGC0002398_ENTQUIAN	ATH_0001	control	control	CP002686.1	11302574	11312604	2			control		2
+CTRL_arabidopsis_BGC0002401_EUPHOL	ATH_0001	control	control	CP002686.1	19429775	19458721	8			control		8

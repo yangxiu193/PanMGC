@@ -1,0 +1,146 @@
+id	species	material	dup_rep	dup_group_size	seed_label	inferred_subpop	knn
+VIT_0002	Vitis amurensis	IBCAS1988	VIT_0002	1			
+VIT_0003	Vitis amurensis	Zuoshan No. 1	VIT_0003	1			
+VIT_0004	Vitis amurensis	DB	VIT_0004	1			
+VIT_0005	Vitis amurensis	HN	VIT_0005	1			
+VIT_0006	Vitis amurensis	XB	VIT_0006	1			
+VIT_0007	Vitis amurensis	HB	VIT_0007	1			
+VIT_0008	Vitis amurensis		VIT_0008	1			
+VIT_0009	Vitis bellula		VIT_0009	1			
+VIT_0010	Vitis berlandieri	Kangzhen No.5	VIT_0010	1			
+VIT_0011	Vitis betulifolia	1721	VIT_0011	1			
+VIT_0012	Vitis betulifolia	1713-1	VIT_0012	1			
+VIT_0013	Vitis betulifolia	50-5-1	VIT_0013	1			
+VIT_0014	Vitis betulifolia	Hua-4	VIT_0014	1			
+VIT_0015	Vitis betulifolia		VIT_0015	1			
+VIT_0016	Vitis bryoniifolia	Ying-Z-1	VIT_0016	1			
+VIT_0017	Vitis bryoniifolia	1437-1	VIT_0017	1			
+VIT_0018	Vitis bryoniifolia		VIT_0018	1			
+VIT_0019	Vitis chunganensis		VIT_0019	1			
+VIT_0021	Vitis cinerea	5C	VIT_0021	1			
+VIT_0022	Vitis cinerea	420A	VIT_0022	1			
+VIT_0023	Vitis cinerea	Ru140	VIT_0023	1			
+VIT_0024	Vitis cinerea	11-7	VIT_0024	1			
+VIT_0025	Vitis cinerea	Kangzhen No.3	VIT_0025	1			
+VIT_0026	Vitis cinerea	Kober 5BB	VIT_0026	1			
+VIT_0027	Vitis cinerea	110R	VIT_0027	1			
+VIT_0028	Vitis cinerea	1103P	VIT_0028	1			
+VIT_0029	Vitis cinerea	225Ru	VIT_0029	1			
+VIT_0030	Vitis cinerea	44-8-2	VIT_0030	2			
+VIT_0031	Vitis cinerea	5A	VIT_0031	2			
+VIT_0032	Vitis cinerea	8B	VIT_0032	2			
+VIT_0033	Vitis cinerea		VIT_0033	1			
+VIT_0034	Vitis cinerea		VIT_0034	1			
+VIT_0035	Vitis cinerea		VIT_0032	2			
+VIT_0036	Vitis cinerea		VIT_0031	2			
+VIT_0037	Vitis cinerea		VIT_0037	1			
+VIT_0038	Vitis cinerea		VIT_0030	2			
+VIT_0039	Vitis cinerea		VIT_0039	1			
+VIT_0040	Vitis cinerea		VIT_0040	1			
+VIT_0041	Vitis davidii	XDS-1	VIT_0041	1			
+VIT_0042	Vitis davidii		VIT_0042	1			
+VIT_0043	Vitis flexuosa		VIT_0043	1			
+VIT_0044	Vitis heyneana	Mao-9-1	VIT_0044	1			
+VIT_0045	Vitis heyneana	Yeniang No.2	VIT_0045	1			
+VIT_0046	Vitis heyneana	3-2-7	VIT_0046	1			
+VIT_0047	Vitis heyneana	4-8-8	VIT_0047	1			
+VIT_0048	Vitis heyneana	2-8-8	VIT_0048	1			
+VIT_0049	Vitis heyneana	Heizhenzhu NO.4	VIT_0049	1			
+VIT_0050	Vitis heyneana		VIT_0050	1			
+VIT_0051	Vitis labrusca	Shine Muscat	VIT_0051	1			
+VIT_0052	Vitis labrusca	46-8-2	VIT_0052	1			
+VIT_0053	Vitis labrusca	Zhengyan Wuhe	VIT_0053	1			
+VIT_0054	Vitis labrusca	Beta	VIT_0054	1			
+VIT_0055	Vitis labrusca		VIT_0055	1			
+VIT_0056	Vitis lanceolatifoliosa		VIT_0056	1			
+VIT_0057	Vitis mustangensis	Harmony	VIT_0057	1			
+VIT_0058	Vitis piasezkii	BL-1	VIT_0058	1			
+VIT_0059	Vitis piasezkii	0957	VIT_0059	1			
+VIT_0060	Vitis piasezkii	Baishui-40	VIT_0060	1			
+VIT_0061	Vitis piasezkii		VIT_0061	1			
+VIT_0062	Vitis pseudoreticulata	Huajia 8	VIT_0062	1			
+VIT_0063	Vitis pseudoreticulata	1058	VIT_0063	1			
+VIT_0064	Vitis pseudoreticulata	0943-1	VIT_0064	2			
+VIT_0065	Vitis pseudoreticulata		VIT_0065	1			
+VIT_0066	Vitis pseudoreticulata		VIT_0064	2			
+VIT_0067	Vitis pseudoreticulata		VIT_0067	1			
+VIT_0068	Vitis retordii	Shenzhen	VIT_0068	2			
+VIT_0069	Vitis retordii	Wolley	VIT_0068	2			
+VIT_0070	Vitis riparia	3309 Couderc	VIT_0070	1			
+VIT_0071	Vitis riparia	Pulliat 6402	VIT_0071	1			
+VIT_0072	Vitis riparia	Pulliat	VIT_0072	1			
+VIT_0073	Vitis riparia	Gloire	VIT_0073	1			
+VIT_0074	Vitis riparia		VIT_0074	1			
+VIT_0075	Vitis riparia		VIT_0075	1			
+VIT_0076	Vitis riparia	Riparia Gloire de Montpellier	VIT_0076	1			
+VIT_0077	Vitis romanetii		VIT_0077	1			
+VIT_0078	Vitis rotundifolia	Noble	VIT_0078	1			
+VIT_0079	Vitis rotundifolia	Carlos	VIT_0079	1			
+VIT_0080	Vitis rotundifolia	Summit	VIT_0080	1			
+VIT_0081	Vitis rotundifolia	Pride	VIT_0081	1			
+VIT_0082	Vitis rotundifolia	Dixie	VIT_0082	1			
+VIT_0083	Vitis rotundifolia	Jumbo	VIT_0083	2			
+VIT_0084	Vitis rotundifolia		VIT_0084	1			
+VIT_0085	Vitis rotundifolia		VIT_0083	2			
+VIT_0086	Vitis rotundifolia		VIT_0086	1			
+VIT_0087	Vitis rupestris	0904	VIT_0087	1			
+VIT_0088	Vitis rupestris	LN33	VIT_0088	1			
+VIT_0089	Vitis rupestris		VIT_0089	1			
+VIT_0090	Vitis sinocinerea	1440	VIT_0090	1			
+VIT_0091	Vitis sinocinerea	1606	VIT_0091	1			
+VIT_0092	Vitis sinocinerea		VIT_0092	1			
+VIT_0094	Vitis vinifera	VS-1	VIT_0094	1			
+VIT_0095	Vitis vinifera	VvY01	VIT_0095	1			
+VIT_0097	Vitis vinifera	Malbec	VIT_0097	1			
+VIT_0098	Vitis vinifera	Thompson Seedless	VIT_0098	2			
+VIT_0099	Vitis vinifera	Black Monukka	VIT_0099	2			
+VIT_0100	Vitis vinifera	Shine Muscat	VIT_0100	1			
+VIT_0101	Vitis vinifera	Pinot Noir	VIT_0101	1			
+VIT_0102	Vitis vinifera	Muscat Hamburg	VIT_0102	1			
+VIT_0103	Vitis vinifera	Manicure Finger	VIT_0103	1			
+VIT_0104	Vitis vinifera	Hongmunage	VIT_0104	1			
+VIT_0105	Vitis vinifera	Baimunage	VIT_0105	1			
+VIT_0106	Vitis vinifera	Thompson Seedless	VIT_0106	1			
+VIT_0107	Vitis vinifera	Melissa	VIT_0107	1			
+VIT_0108	Vitis vinifera	Dawn Seedless	VIT_0108	1			
+VIT_0109	Vitis vinifera	Muscat Hamburgh	VIT_0109	1			
+VIT_0110	Vitis vinifera	Red Globe	VIT_0110	1			
+VIT_0111	Vitis vinifera	Hongyan Wuhe	VIT_0111	1			
+VIT_0112	Vitis vinifera	Cabernet Sauvignon	VIT_0112	1			
+VIT_0113	Vitis vinifera	Pinot Noir	VIT_0113	1			
+VIT_0114	Vitis vinifera	Yan 73	VIT_0114	1			
+VIT_0115	Vitis vinifera	Sangiovese	VIT_0115	1			
+VIT_0116	Vitis vinifera	Cabernet gernischt	VIT_0116	1			
+VIT_0117	Vitis vinifera	Semillon	VIT_0117	1			
+VIT_0118	Vitis vinifera	Merlot	VIT_0118	1			
+VIT_0119	Vitis vinifera	Cabernet Franc	VIT_0119	1			
+VIT_0120	Vitis vinifera	Riesling	VIT_0120	1			
+VIT_0121	Vitis vinifera	Blue French	VIT_0121	1			
+VIT_0122	Vitis vinifera	zhuosexiang	VIT_0122	1			
+VIT_0123	Vitis vinifera	Beimei	VIT_0123	1			
+VIT_0124	Vitis vinifera	Chardonnay	VIT_0124	2			
+VIT_0125	Vitis vinifera	Parkent	VIT_0125	1			
+VIT_0126	Vitis vinifera	Thompson	VIT_0098	2			
+VIT_0127	Vitis vinifera	Black Monukka	VIT_0099	2			
+VIT_0128	Vitis vinifera	Pinot Gris	VIT_0128	2			
+VIT_0129	Vitis vinifera		VIT_0129	1			
+VIT_0130	Vitis vinifera		VIT_0130	1			
+VIT_0131	Vitis vinifera		VIT_0124	2			
+VIT_0132	Vitis vinifera		VIT_0128	2			
+VIT_0133	Vitis vinifera		VIT_0133	1			
+VIT_0134	Vitis vinifera		VIT_0134	1			
+VIT_0135	Vitis vinifera		VIT_0135	1			
+VIT_0136	Vitis vinifera		VIT_0136	1			
+VIT_0137	Vitis vinifera		VIT_0137	1			
+VIT_0138	Vitis vinifera		VIT_0138	1			
+VIT_0139	Vitis vinifera	PN40024	VIT_0139	1			
+VIT_0140	Vitis vinifera	Pinot Noir 40024	VIT_0140	1			
+VIT_0141	Vitis wilsoniae	50-1-5	VIT_0141	1			
+VIT_0142	Vitis wilsoniae		VIT_0142	1			
+VIT_0143	Vitis wuhanensis	9-8-2	VIT_0143	1			
+VIT_0144	Vitis wuhanensis	9-8-3	VIT_0144	1			
+VIT_0145	Vitis wuhanensis		VIT_0145	1			
+VIT_0146	Vitis x_champinii		VIT_0146	1			
+VIT_0147	Vitis x_doaniana	PI 588149	VIT_0147	1			
+VIT_0148	Vitis yunnanensis	2-5-1	VIT_0148	1			
+VIT_0149	Vitis yunnanensis		VIT_0149	1			

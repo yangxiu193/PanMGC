@@ -1,0 +1,92 @@
+id	species	material	dup_rep	dup_group_size	seed_label	inferred_subpop	knn
+ATH_0001	Arabidopsis thaliana	Columbia	ATH_0001	12			
+ATH_0003	Arabidopsis thaliana	Landsberg erecta	ATH_0003	1			
+ATH_0004	Arabidopsis thaliana	Allo738	ATH_0004	1			
+ATH_0005	Arabidopsis thaliana	Col-0	ATH_0001	12			
+ATH_0006	Arabidopsis thaliana	Col-0	ATH_0001	12			
+ATH_0007	Arabidopsis thaliana	Col-0	ATH_0001	12			
+ATH_0008	Arabidopsis thaliana	Ri-0	ATH_0008	1			
+ATH_0009	Arabidopsis thaliana	Db-1	ATH_0009	1			
+ATH_0010	Arabidopsis thaliana	Mh-0	ATH_0010	1			
+ATH_0011	Arabidopsis thaliana	Co-4	ATH_0011	1			
+ATH_0012	Arabidopsis thaliana	Hiroshima	ATH_0012	1			
+ATH_0013	Arabidopsis thaliana	Abd-0	ATH_0013	1			
+ATH_0014	Arabidopsis thaliana	Rld-2	ATH_0014	1			
+ATH_0015	Arabidopsis thaliana	Altai-5	ATH_0015	1			
+ATH_0016	Arabidopsis thaliana	Edi-0	ATH_0016	1			
+ATH_0017	Arabidopsis thaliana	No-0	ATH_0017	1			
+ATH_0018	Arabidopsis thaliana	Tul-0	ATH_0018	6			
+ATH_0019	Arabidopsis thaliana	ws-4	ATH_0019	1			
+ATH_0020	Arabidopsis thaliana	Valsi-1	ATH_0020	1			
+ATH_0021	Arabidopsis thaliana	Toufl-1	ATH_0021	1			
+ATH_0022	Arabidopsis thaliana	Col-0	ATH_0001	12			
+ATH_0023	Arabidopsis thaliana	Columbia	ATH_0001	12			
+ATH_0024	Arabidopsis thaliana	Columbia	ATH_0001	12			
+ATH_0025	Arabidopsis thaliana	Eden-1	ATH_0025	1			
+ATH_0026	Arabidopsis thaliana	NW77	ATH_0026	1			
+ATH_0027	Arabidopsis thaliana	AT9943	ATH_0027	1			
+ATH_0029	Arabidopsis thaliana		ATH_0029	2			
+ATH_0030	Arabidopsis thaliana		ATH_0030	1			
+ATH_0031	Arabidopsis thaliana		ATH_0031	1			
+ATH_0032	Arabidopsis thaliana		ATH_0032	1			
+ATH_0033	Arabidopsis thaliana		ATH_0033	1			
+ATH_0034	Arabidopsis thaliana		ATH_0034	1			
+ATH_0035	Arabidopsis thaliana		ATH_0035	1			
+ATH_0036	Arabidopsis thaliana		ATH_0036	2			
+ATH_0037	Arabidopsis thaliana		ATH_0037	1			
+ATH_0038	Arabidopsis thaliana		ATH_0038	1			
+ATH_0039	Arabidopsis thaliana		ATH_0039	1			
+ATH_0040	Arabidopsis thaliana		ATH_0040	1			
+ATH_0041	Arabidopsis thaliana		ATH_0041	1			
+ATH_0042	Arabidopsis thaliana		ATH_0042	1			
+ATH_0043	Arabidopsis thaliana		ATH_0043	1			
+ATH_0044	Arabidopsis thaliana		ATH_0029	2			
+ATH_0045	Arabidopsis thaliana		ATH_0045	1			
+ATH_0046	Arabidopsis thaliana		ATH_0046	1			
+ATH_0047	Arabidopsis thaliana		ATH_0047	1			
+ATH_0048	Arabidopsis thaliana		ATH_0048	1			
+ATH_0049	Arabidopsis thaliana		ATH_0049	1			
+ATH_0050	Arabidopsis thaliana		ATH_0050	1			
+ATH_0051	Arabidopsis thaliana		ATH_0051	1			
+ATH_0052	Arabidopsis thaliana		ATH_0052	1			
+ATH_0053	Arabidopsis thaliana		ATH_0053	1			
+ATH_0054	Arabidopsis thaliana		ATH_0054	1			
+ATH_0055	Arabidopsis thaliana		ATH_0055	1			
+ATH_0056	Arabidopsis thaliana		ATH_0056	2			
+ATH_0057	Arabidopsis thaliana		ATH_0057	1			
+ATH_0059	Arabidopsis thaliana		ATH_0059	1			
+ATH_0060	Arabidopsis thaliana		ATH_0060	1			
+ATH_0061	Arabidopsis thaliana		ATH_0061	1			
+ATH_0062	Arabidopsis thaliana		ATH_0062	1			
+ATH_0063	Arabidopsis thaliana		ATH_0063	1			
+ATH_0064	Arabidopsis thaliana		ATH_0064	1			
+ATH_0065	Arabidopsis thaliana		ATH_0065	1			
+ATH_0066	Arabidopsis thaliana		ATH_0066	1			
+ATH_0067	Arabidopsis thaliana		ATH_0018	6			
+ATH_0068	Arabidopsis thaliana		ATH_0018	6			
+ATH_0069	Arabidopsis thaliana		ATH_0018	6			
+ATH_0070	Arabidopsis thaliana		ATH_0001	12			
+ATH_0071	Arabidopsis thaliana		ATH_0001	12			
+ATH_0072	Arabidopsis thaliana		ATH_0001	12			
+ATH_0073	Arabidopsis thaliana	Col-0	ATH_0001	12			
+ATH_0074	Arabidopsis thaliana	Can-0	ATH_0074	1			
+ATH_0075	Arabidopsis thaliana		ATH_0075	1			
+ATH_0076	Arabidopsis thaliana		ATH_0076	1			
+ATH_0077	Arabidopsis thaliana		ATH_0077	1			
+ATH_0078	Arabidopsis thaliana		ATH_0056	2			
+ATH_0079	Arabidopsis thaliana		ATH_0079	1			
+ATH_0080	Arabidopsis thaliana		ATH_0080	1			
+ATH_0081	Arabidopsis thaliana		ATH_0081	1			
+ATH_0082	Arabidopsis thaliana		ATH_0082	1			
+ATH_0086	Arabidopsis thaliana	Anz-0	ATH_0086	1			
+ATH_0089	Arabidopsis thaliana	Ler-0	ATH_0036	2			
+ATH_0090	Arabidopsis thaliana	Tac-0	ATH_0090	1			
+ATH_0091	Arabidopsis thaliana	IP-Fun-0	ATH_0091	1			
+ATH_0092	Arabidopsis thaliana	Lerik1-7	ATH_0092	1			
+ATH_0093	Arabidopsis thaliana	IP-Vdm-0	ATH_0093	1			
+ATH_0094	Arabidopsis thaliana	Ct-1	ATH_0094	1			
+ATH_0095	Arabidopsis thaliana	Ker-5	ATH_0018	6			
+ATH_0096	Arabidopsis thaliana	Neo-6	ATH_0096	1			
+ATH_0097	Arabidopsis thaliana		ATH_0097	1			
+ATH_0098	Arabidopsis thaliana		ATH_0001	12			
+ATH_0100	Arabidopsis thaliana		ATH_0018	6			
