@@ -84,7 +84,11 @@ p3a <- ggplot(dom, aes(x = delta_pct, y = neg_fdr)) +
   ) +
   scale_color_manual(
     values = c("DOWN_Dismantled" = "#0055D4", "Neutral" = "#94A3B8", "UP_Elevated" = "#E6194B"),
-    labels = c("DOWN_Dismantled" = "Crop-Decreased (22)", "Neutral" = "Neutral", "UP_Elevated" = "Crop-Elevated (40)"),
+    labels = c(
+      "DOWN_Dismantled" = sprintf("Crop-Decreased (%d)", sum(dom$direction == "DOWN_Dismantled")),
+      "Neutral"         = "Neutral",
+      "UP_Elevated"     = sprintf("Crop-Elevated (%d)", sum(dom$direction == "UP_Elevated"))
+    ),
     name = NULL
   ) +
   scale_fill_manual(values = c("DOWN_Dismantled" = "#0055D4", "UP_Elevated" = "#E6194B")) +
@@ -165,7 +169,11 @@ sh <- read_tsv(file.path(DATA_DIR, "fig3_showcase_haplotypes.tsv"), show_col_typ
   group_by(direction, population, state) %>%
   summarise(mean_pct = mean(fraction) * 100, .groups = "drop") %>%
   mutate(
-    cohort = ifelse(direction == "UP_Elevated", "Crop-Elevated (n = 40)", "Crop-Decreased (n = 22)"),
+    cohort = ifelse(
+      direction == "UP_Elevated",
+      sprintf("Crop-Elevated (n = %d)", sum(dom$direction == "UP_Elevated")),
+      sprintf("Crop-Decreased (n = %d)", sum(dom$direction == "DOWN_Dismantled"))
+    ),
     population = factor(population, levels = c("Wild", "Domesticated"), labels = c("Wild", "Crop")),
     state = factor(state, levels = c("intact", "lof", "partial", "absent"))
   )
@@ -295,7 +303,8 @@ p4a <- ggplot() +
       tern$short == "Rice" ~ -0.25,
       tern$short %in% c("Soybean", "Melon", "B. oleracea", "Barley", "Tomato") ~ -0.21,
       tern$short == "B. rapa" ~ 0.29,
-      tern$short %in% c("Cucumber", "Vitis", "Sorghum") ~ 0.22,
+      tern$short == "Vitis" ~ 0.34,
+      tern$short %in% c("Cucumber", "Sorghum") ~ 0.22,
       TRUE ~ 0.0
     ),
     nudge_y = case_when(
@@ -370,7 +379,7 @@ p4c <- ggplot(tern, aes(x = p_reloc * 100, y = tandem_cnv_pct)) +
     guide = guide_legend(nrow = 2, override.aes = list(size = 3.4))
   ) +
   scale_size_continuous(range = c(2.8, 6.5), guide = "none") +
-  scale_x_continuous(limits = c(-2, 85)) +
+  scale_x_continuous(limits = c(-2, 92)) +
   scale_y_continuous(limits = c(-0.4, 11.6)) +
   labs(x = "Out-of-Window Homologs (%)", y = "In-Window Multi-Hit (%)") +
   theme_nature()

@@ -103,7 +103,7 @@ COMPLEX_META = {
     "vitis": {
         "label": "Grapevine (Vitis)",
         "family": "Vitaceae",
-        "wild": {"Vitis sylvestris", "Vitis amurensis", "Vitis riparia", "Vitis cinerea", "Vitis rotundifolia"},
+        "wild": {"Vitis amurensis", "Vitis riparia", "Vitis cinerea", "Vitis rotundifolia"},
         "crop": {"Vitis vinifera"},
     },
 }

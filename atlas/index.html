@@ -150,8 +150,8 @@
 <header>
   <div class="wrap">
     <h1>PanMGC-Atlas: Angiosperm Pangenome Metabolic Gene Cluster Explorer</h1>
-    <p>Unified annotation-free synteny-anchored genotyping (<code>PanMGC v1.0</code>), within-locus frequency denoising, and multi-omics functional triangulation across wild-to-domesticated plant pangenomes.</p>
-    <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;"><a href="https://colab.research.google.com/github/yangxiu193/PanMGC/blob/main/demo/PanMGC_Quickstart_Demo.ipynb" target="_blank" rel="noopener" style="display:inline-block;padding:6px 13px;border-radius:999px;background:#f59e0b;color:#111827;font-weight:700;font-size:12.5px;text-decoration:none;">&#9654; Run 1-Click End-to-End Demo in Google Colab</a><a href="https://github.com/yangxiu193/PanMGC/tree/main/matrices" target="_blank" rel="noopener" style="display:inline-block;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.22);color:#ffffff;font-weight:600;font-size:12.5px;text-decoration:none;border:1px solid rgba(255,255,255,0.35);">Per-Assembly State &amp; CIS Matrices (12 Complexes)</a><a href="https://github.com/yangxiu193/PanMGC" target="_blank" rel="noopener" style="display:inline-block;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.18);color:#ffffff;font-weight:600;font-size:12.5px;text-decoration:none;border:1px solid rgba(255,255,255,0.3);">PanMGC CLI v1.0.0 Source &amp; Reproduction Suite</a></div>
+    <p>Unified annotation-free synteny-anchored genotyping (<code>PanMGC v1.0.1</code>), within-locus frequency denoising, and multi-omics functional triangulation across wild-to-domesticated plant pangenomes.</p>
+    <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;"><a href="https://colab.research.google.com/github/yangxiu193/PanMGC/blob/main/demo/PanMGC_Quickstart_Demo.ipynb" target="_blank" rel="noopener" style="display:inline-block;padding:6px 13px;border-radius:999px;background:#f59e0b;color:#111827;font-weight:700;font-size:12.5px;text-decoration:none;">&#9654; Run 1-Click End-to-End Demo in Google Colab</a><a href="https://github.com/yangxiu193/PanMGC/tree/main/matrices" target="_blank" rel="noopener" style="display:inline-block;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.22);color:#ffffff;font-weight:600;font-size:12.5px;text-decoration:none;border:1px solid rgba(255,255,255,0.35);">Per-Assembly State &amp; CIS Matrices (12 Complexes)</a><a href="https://github.com/yangxiu193/PanMGC" target="_blank" rel="noopener" style="display:inline-block;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.18);color:#ffffff;font-weight:600;font-size:12.5px;text-decoration:none;border:1px solid rgba(255,255,255,0.3);">PanMGC CLI v1.0.1 Source &amp; Reproduction Suite</a></div>
     <div class="kpi-strip" id="kpiStrip"></div>
   </div>
 </header>
@@ -223,7 +223,7 @@
     [(S.n_dedup_genomes || 0).toLocaleString(), "Non-Redundant Lineages"],
     [(S.n_loci || 0).toLocaleString(), "Pan-MGC Loci"],
     [S.n_ctrl || 0, "Validated Control BGCs"],
-    [S.n_remodeled || 0, "Domestication-Remodeled (FDR<0.01)"]
+    [S.n_remodeled || 0, "Wild-Crop Divergent (FDR<0.01)"]
   ];
   kpi.innerHTML = kpis.map(([v, l]) => `<div class="kpi"><div class="val">${v}</div><div class="lbl">${l}</div></div>`).join("");
 

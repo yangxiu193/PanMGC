@@ -4,7 +4,7 @@
    verifying exact row-by-row agreement with analysis/figure_data/fig3_domestication_volcano.tsv.
 2. Barley PanBaRT20 20-cultivar genotype-to-expression coupling (Fig. 6d, SD12):
    a) Equal-locus-weighted within-locus 10,000-label permutation test across all 38 polymorphic loci
-      (both Python Mersenne Twister seed=20261201 -> P=0.00110 and exact R RNGkind("Mersenne-Twister","Inversion","Rounding"); set.seed(20261201) -> 5/10,000 extremes, P=0.00060).
+      (both Python Mersenne Twister seed=20261201 -> P=0.00110 and exact R 4.4 RNGkind("Mersenne-Twister","Inversion","Rejection"); set.seed(20261201) -> 5/10,000 extremes, P=0.00060; see verify_barley_permutation_R.R).
    b) Cultivar-synchronized 100,000-permutation block test across the 37 complete 20-cultivar loci (excluding PMGC_barley_084 which lacks Hor8148),
       permuting whole-cultivar expression profiles jointly across loci to preserve intra-cultivar correlation (+5.91 percentage points).
 """
