@@ -40,8 +40,8 @@ SHEET_TO_TSV = {
     ("Source_Data.xlsx", "Fig_7e_PocketAtoms"): "analysis/figure_data/fig7_pocket_atoms_3d.tsv",
     ("Source_Data.xlsx", "Fig_7e_DockSummary"): "analysis/figure_data/fig7_docking_affinity_summary.tsv",
     ("Supplementary_Data.xlsx", "SD1_Complex_Summary"): "analysis/figure_data/fig2_reference_blindspot.tsv",
-    ("Supplementary_Data.xlsx", "SD9_Turnover_Regimes"): "analysis/results/all_turnover_regimes.tsv",
-    ("Supplementary_Data.xlsx", "SD17_Sensitivity_Checks"): "analysis/figure_data/fig3_sensitivity_checks.tsv",
+    ("Supplementary_Data.xlsx", "SD6_Sensitivity_Checks"): "analysis/figure_data/fig3_sensitivity_checks.tsv",
+    ("Supplementary_Data.xlsx", "SD10_Turnover_Regimes"): "analysis/results/all_turnover_regimes.tsv",
     ("Supplementary_Data.xlsx", "SD18_Split_Allele_Audit"): "analysis/figure_data/sd18_split_allele_audit.tsv",
 }
 

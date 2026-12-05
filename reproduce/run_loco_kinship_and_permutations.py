@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Standalone reproducibility & exact row-by-row verification script for:
-1. Homologous-Chromosome Leave-One-Chromosome-Out (LOCO) MGC-CIS PC1-PC2 L2-penalized logistic regression across all 464 wild-vs-crop loci (SD6),
+1. Homologous-Chromosome Leave-One-Chromosome-Out (LOCO) MGC-CIS PC1-PC2 L2-penalized logistic regression across all 464 wild-vs-crop loci (SD7),
    verifying exact row-by-row agreement with analysis/figure_data/fig3_domestication_volcano.tsv.
-2. Barley PanBaRT20 20-cultivar genotype-to-expression coupling (Fig. 6d, SD12):
+2. Barley PanBaRT20 20-cultivar genotype-to-expression coupling (Fig. 6d, SD13):
    a) Equal-locus-weighted within-locus 10,000-label permutation test across all 38 polymorphic loci
       (both Python Mersenne Twister seed=20261201 -> P=0.00110 and exact R 4.4 RNGkind("Mersenne-Twister","Inversion","Rejection"); set.seed(20261201) -> 5/10,000 extremes, P=0.00060; see verify_barley_permutation_R.R).
    b) Cultivar-synchronized 100,000-permutation block test across the 37 complete 20-cultivar loci (excluding PMGC_barley_084 which lacks Hor8148),
@@ -115,8 +115,8 @@ def verify_loco_regressions(sd6_tsv=None):
             assert (int(r["wild_intact"]), int(r["wild_total"]), int(r["crop_intact"]), int(r["crop_total"])) == (wi, wt, ci, ct), f"Count mismatch at {lid}"
             assert int(r["n_loco_excluded_loci"]) == n_ex, f"Excluded count mismatch at {lid}"
             max_dq = max(max_dq, abs(float(r["fdr_loco_mgc_pc"]) - q_v))
-        assert max_dq < 1e-4, f"SD6 LOCO q discrepancy detected: max_dq={max_dq}"
-        print(f"Verified 464/464 exact row-by-row match against SD6 (0 count mismatches; max |delta q_LOCO| = {max_dq:.2e}).")
+        assert max_dq < 1e-4, f"SD7 LOCO q discrepancy detected: max_dq={max_dq}"
+        print(f"Verified 464/464 exact row-by-row match against SD7 (0 count mismatches; max |delta q_LOCO| = {max_dq:.2e}).")
     return results
 
 
