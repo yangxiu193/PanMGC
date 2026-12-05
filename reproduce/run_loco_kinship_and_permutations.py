@@ -3,10 +3,10 @@
 1. Homologous-Chromosome Leave-One-Chromosome-Out (LOCO) MGC-CIS PC1-PC2 L2-penalized logistic regression across all 464 wild-vs-crop loci (SD7),
    verifying exact row-by-row agreement with analysis/figure_data/fig3_domestication_volcano.tsv.
 2. Barley PanBaRT20 20-cultivar genotype-to-expression coupling (Fig. 6d, SD13):
-   a) Equal-locus-weighted within-locus 10,000-label permutation test across all 38 polymorphic loci
-      (both Python Mersenne Twister seed=20261201 -> P=0.00110 and exact R 4.4 RNGkind("Mersenne-Twister","Inversion","Rejection"); set.seed(20261201) -> 5/10,000 extremes, P=0.00060; see verify_barley_permutation_R.R).
-   b) Cultivar-synchronized 100,000-permutation block test across the 37 complete 20-cultivar loci (excluding PMGC_barley_084 which lacks Hor8148),
-      permuting whole-cultivar expression profiles jointly across loci to preserve intra-cultivar correlation (+5.91 percentage points).
+   a) Equal-locus-weighted within-locus 10,000-label permutation test across polymorphic expressed loci
+      (run verify_barley_permutation_R.R separately for the exact R 4.4 Mersenne-Twister/Inversion/Rejection permutation).
+   b) Cultivar-synchronized 100,000-permutation block test across all complete 20-cultivar loci,
+      permuting whole-cultivar expression profiles jointly across loci to preserve intra-cultivar correlation.
 """
 import collections
 import csv
@@ -150,10 +150,9 @@ def verify_barley_permutations(tsv_path, n_perm=10000, n_block_perm=100000, seed
         if abs(s / len(by_loc)) >= abs(obs_mean):
             ge += 1
     p_emp_py = (ge + 1) / (n_perm + 1)
-    print(f"Fig. 6d 38-locus within-locus stratified permutation (Python random.Random({seed}), {n_perm} perms): "
+    print(f"Fig. 6d {len(by_loc)}-locus within-locus stratified permutation (Python random.Random({seed}), {n_perm} perms): "
           f"mean={obs_mean:+.2f} pp, median={obs_med:+.2f} pp, positive={sum(1 for d in diffs if d > 0)}/{len(diffs)}, "
-          f"extremes={ge}/{n_perm}, two-sided P={p_emp_py:.5f} "
-          f"(note: R 4.4 RNGkind('Mersenne-Twister','Inversion','Rejection'); set.seed(20261201) yields 5/10,000 extremes, P=0.00060).")
+          f"extremes={ge}/{n_perm}, two-sided P={p_emp_py:.5f}.")
 
     # Cultivar-synchronized block permutation across the 37 complete 20-cultivar loci (excluding PMGC_barley_084 which lacks Hor8148)
     comp_loci = sorted(lid for lid, cmap in by_loc_cult.items() if len(cmap) == len(cultivars))

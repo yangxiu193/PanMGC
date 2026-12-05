@@ -49,12 +49,13 @@ bip <- read_tsv(file.path(DATA_DIR, "fig5_bipartite_arcs.tsv"), show_col_types =
   )
 
 left_nodes <- bip %>% distinct(locus_short) %>% mutate(ly = seq(1, 0, length.out = n()))
-right_nodes <- bip %>% arrange(chem_grp, metabolite_short) %>% distinct(metabolite_short, chem_grp) %>%
+right_nodes <- bip %>% arrange(chem_grp, metabolite_short, metabolite_id) %>%
+  distinct(metabolite_id, metabolite_short, chem_grp) %>%
   mutate(ry = seq(1, 0, length.out = n()))
 
 bip_coords <- bip %>%
   left_join(left_nodes, by = "locus_short") %>%
-  left_join(right_nodes %>% select(metabolite_short, ry), by = "metabolite_short") %>%
+  left_join(right_nodes %>% select(metabolite_id, ry), by = "metabolite_id") %>%
   mutate(eid = row_number())
 
 # Build 4-control-point cubic S-Bezier curves from x=0 to x=1
@@ -292,18 +293,18 @@ perm_means_6d <- replicate(n_perm_6d, {
   }, numeric(1)))
 })
 perm_p_6d <- (sum(abs(perm_means_6d) >= abs(obs_mean_6d)) + 1.0) / (n_perm_6d + 1.0)
-wt_6d <- wilcox.test(al_df$rel_pct[al_df$state == "intact"], al_df$rel_pct[al_df$state != "intact"])
+wt_6d <- wilcox.test(al_df$rel_pct[al_df$state == "intact"], al_df$rel_pct[al_df$state != "intact"], correct = FALSE)
 
 p6d <- ggplot(al_df, aes(x = agrp, y = rel_pct, fill = agrp, color = agrp)) +
   geom_violin(alpha = 0.38, trim = TRUE, width = 0.66, show.legend = FALSE) +
   ggforce::geom_sina(size = 1.15, alpha = 0.68, maxwidth = 0.44, show.legend = FALSE) +
   geom_boxplot(width = 0.16, fill = "white", color = "#0F172A", outlier.shape = NA, linewidth = 0.4, show.legend = FALSE) +
-  annotate("text", x = 1.5, y = 104.5,
+  annotate("text", x = 1.5, y = 109.5,
            label = sprintf("Within-Locus +%0.1f pp (Perm P = %.1e)\nMWU P = %.2e (20 Cultivars)", obs_mean_6d, perm_p_6d, wt_6d$p.value),
-           fontface = "bold", size = 2.55, color = "#0F172A", lineheight = 0.92) +
+           fontface = "bold", size = 2.55, color = "#0F172A", lineheight = 0.94) +
   scale_fill_manual(values = c("Intact Allele" = "#00A86B", "Disrupted Allele" = "#FF7F00")) +
   scale_color_manual(values = c("Intact Allele" = "#00A86B", "Disrupted Allele" = "#FF7F00")) +
-  scale_y_continuous(limits = c(0, 113)) +
+  scale_y_continuous(limits = c(0, 118), breaks = c(0, 30, 60, 90)) +
   labs(x = NULL, y = "Peak-Organ Expression (%)") +
   theme_nature() +
   theme(axis.text.x = element_text(face = "bold"))
