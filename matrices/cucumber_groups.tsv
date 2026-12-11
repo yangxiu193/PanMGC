@@ -1,0 +1,46 @@
+id	species	material	dup_rep	dup_group_size	seed_label	inferred_subpop	knn
+CUC_0001	Cucumis hystrix	Yunnan	CUC_0001	1			
+CUC_0002	Cucumis sativus	ChineseLong	CUC_0002	3			
+CUC_0003	Cucumis sativus	Gy14	CUC_0003	2			
+CUC_0005	Cucumis sativus	Indian wild accession3	CUC_0005	1			
+CUC_0006	Cucumis sativus	Indian cultivated accession2	CUC_0006	1			
+CUC_0007	Cucumis sativus	Indian cultivated accession1	CUC_0007	1			
+CUC_0008	Cucumis sativus	Indian wild accession2	CUC_0008	1			
+CUC_0009	Cucumis sativus	Indian wild accession1	CUC_0009	1			
+CUC_0010	Cucumis sativus	Xishuangbanna cultivated line1	CUC_0010	1			
+CUC_0011	Cucumis sativus	Eurasian cultivar from a cross of a European greenhouse line with a northern Chinese line	CUC_0011	1			
+CUC_0012	Cucumis sativus	Eurasian cultivated line1	CUC_0012	1			
+CUC_0013	Cucumis sativus	Eurasian cultivated line2	CUC_0013	1			
+CUC_0014	Cucumis sativus	East-Asian cultivated line2	CUC_0014	1			
+CUC_0015	Cucumis sativus	East-Asian cultivated line1	CUC_0015	1			
+CUC_0016	Cucumis sativus	JEF	CUC_0016	1			
+CUC_0017	Cucumis sativus	KWS	CUC_0017	1			
+CUC_0018	Cucumis sativus	Cusa_2021	CUC_0002	3			
+CUC_0019	Cucumis sativus	WI7773	CUC_0019	1			
+CUC_0020	Cucumis sativus	WI7439	CUC_0020	1			
+CUC_0021	Cucumis sativus	WI7651	CUC_0021	1			
+CUC_0022	Cucumis sativus	PI 531313A	CUC_0022	1			
+CUC_0023	Cucumis sativus	WI7633	CUC_0023	1			
+CUC_0024	Cucumis sativus	WI7646	CUC_0024	1			
+CUC_0025	Cucumis sativus	WI7724	CUC_0025	1			
+CUC_0026	Cucumis sativus	PI 462369	CUC_0026	1			
+CUC_0027	Cucumis sativus	WI7698	CUC_0027	1			
+CUC_0028	Cucumis sativus	PI 214155	CUC_0028	1			
+CUC_0029	Cucumis sativus	PI 109483	CUC_0029	1			
+CUC_0030	Cucumis sativus	WI7180	CUC_0030	1			
+CUC_0031	Cucumis sativus	PI 330628	CUC_0031	1			
+CUC_0032	Cucumis sativus	PI 249561	CUC_0032	1			
+CUC_0033	Cucumis sativus	PI 215589	CUC_0033	1			
+CUC_0034	Cucumis sativus	PI 197088	CUC_0034	1			
+CUC_0035	Cucumis sativus	PI 179678	CUC_0035	1			
+CUC_0036	Cucumis sativus	Marketmore 76	CUC_0036	1			
+CUC_0037	Cucumis sativus	Poinsett 76	CUC_0037	1			
+CUC_0039	Cucumis sativus	WI7167	CUC_0039	1			
+CUC_0040	Cucumis sativus	WI7150	CUC_0040	1			
+CUC_0041	Cucumis sativus	True Lemon	CUC_0041	1			
+CUC_0042	Cucumis sativus	WI7037	CUC_0042	1			
+CUC_0043	Cucumis sativus	WI7012	CUC_0043	1			
+CUC_0044	Cucumis sativus	WI2757	CUC_0044	1			
+CUC_0045	Cucumis sativus	WI5551	CUC_0045	1			
+CUC_0046	Cucumis sativus	GY14	CUC_0003	2			
+CUC_0047	Cucumis sativus	9930	CUC_0002	3			

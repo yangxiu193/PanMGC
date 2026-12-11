@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PanMGC-Atlas | Angiosperm Pangenome Metabolic Gene Cluster Resource</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #111827;
+    --muted: #5b6475;
+    --line: #e2e8f0;
+    --brand: #0f4c81;
+    --brand-soft: #e6f0f9;
+    --intact: #0f766e;
+    --lof: #d97706;
+    --partial: #7c3aed;
+    --absent: #cbd5e1;
+    --up: #b91c1c;
+    --down: #1d4ed8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  header {
+    background: linear-gradient(120deg, #0b2948 0%, #0f4c81 58%, #0f766e 100%);
+    color: #fff;
+    padding: 28px 32px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+  .wrap { max-width: 1440px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.3px; }
+  header p { margin: 0; opacity: 0.9; font-size: 14.5px; max-width: 980px; }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .kpi {
+    background: rgba(255,255,255,0.11);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 10px;
+    padding: 12px 15px;
+  }
+  .kpi .val { font-size: 24px; font-weight: 700; letter-spacing: -0.4px; }
+  .kpi .lbl { font-size: 12px; opacity: 0.86; text-transform: uppercase; letter-spacing: 0.5px; }
+  main { padding: 20px 32px 48px; }
+  .controls {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .controls input, .controls select, .controls button {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 13.5px;
+    background: #fff;
+  }
+  .controls input { flex: 1 1 260px; }
+  .controls button {
+    background: var(--brand);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .controls button:hover { opacity: 0.92; }
+  .layout {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 1100px) { .layout { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .panel-hd {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    font-size: 14px;
+    background: #f8fafc;
+  }
+  .table-scroll { max-height: 680px; overflow: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 9px 11px; border-bottom: 1px solid #edf2f7; text-align: left; white-space: nowrap; }
+  th { position: sticky; top: 0; background: #f8fafc; z-index: 2; font-weight: 600; color: #334155; cursor: pointer; }
+  tr.row-item { cursor: pointer; transition: background 0.12s; }
+  tr.row-item:hover { background: #f1f5f9; }
+  tr.row-item.active { background: var(--brand-soft); }
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .b-core { background: #dcfce7; color: #166534; }
+  .b-soft_core { background: #e0f2fe; color: #075985; }
+  .b-shell { background: #fef3c7; color: #92400e; }
+  .b-cloud { background: #f1f5f9; color: #475569; }
+  .b-up { background: #fee2e2; color: var(--up); }
+  .b-down { background: #dbeafe; color: var(--down); }
+  .b-ctrl { background: #ede9fe; color: #5b21b6; margin-left: 4px; }
+  .detail-body { padding: 16px 18px; }
+  .detail-title { font-size: 18px; font-weight: 700; margin: 0 0 4px; }
+  .detail-sub { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .meta-box {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .meta-box .k { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .meta-box .v { font-size: 14px; font-weight: 600; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; }
+  .sect-label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: #475569; margin: 14px 0 6px; letter-spacing: 0.4px; }
+  .legend { display: flex; gap: 12px; font-size: 12px; color: #334155; margin-bottom: 6px; flex-wrap: wrap; }
+  .dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 4px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>PanMGC-Atlas: Angiosperm Pangenome Metabolic Gene Cluster Explorer</h1>
+    <p>Locus-level summaries, syntenic window schematics, and rice mGWAS annotations from annotation-free synteny genotyping (<code>PanMGC v1.0.0</code>) across 12 angiosperm species complexes.</p>
+    <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;"><a href="https://github.com/yangxiu193/PanMGC/tree/main/matrices" target="_blank" rel="noopener" style="display:inline-block;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.22);color:#ffffff;font-weight:600;font-size:12.5px;text-decoration:none;border:1px solid rgba(255,255,255,0.35);">Per-Assembly State &amp; CIS Matrices (12 Complexes)</a><a href="https://github.com/yangxiu193/PanMGC/blob/v1.0.0/demo/PanMGC_Quickstart_Demo.ipynb" target="_blank" rel="noopener" style="display:inline-block;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.20);color:#ffffff;font-weight:600;font-size:12.5px;text-decoration:none;border:1px solid rgba(255,255,255,0.32);">End-to-End Verification Notebook</a><a href="https://github.com/yangxiu193/PanMGC" target="_blank" rel="noopener" style="display:inline-block;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.18);color:#ffffff;font-weight:600;font-size:12.5px;text-decoration:none;border:1px solid rgba(255,255,255,0.3);">PanMGC CLI v1.0.0 Source &amp; Reproduction Suite</a></div>
+    <div class="kpi-strip" id="kpiStrip"></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="controls">
+    <input type="search" id="qSearch" placeholder="Search locus ID, Pfam domain (P450, Terpene, BAHD, UDPGT), chromosome, or mGWAS metabolite...">
+    <select id="fComplex"><option value="">All Species Complexes</option></select>
+    <select id="fClass">
+      <option value="">All Occupancy Classes</option>
+      <option value="core">Core (&ge;95%)</option>
+      <option value="soft_core">Soft-core (80–95%)</option>
+      <option value="shell">Shell (10–80%)</option>
+      <option value="cloud">Cloud (&lt;10%)</option>
+    </select>
+    <select id="fTraj">
+      <option value="">All Wild–Crop Statuses</option>
+      <option value="Domestication UP">Crop-Elevated (UP: q &lt; 0.01 &amp; &Delta; &gt; +10 pp)</option>
+      <option value="Domestication DOWN">Crop-Decreased (DOWN: q &lt; 0.01 &amp; &Delta; &lt; &minus;10 pp)</option>
+      <option value="Did not meet both criteria">Tested: Did Not Meet Both Criteria</option>
+      <option value="Not tested">Not Tested in Wild–Crop Contrast</option>
+      <option value="CTRL">MIBiG / Validated Controls</option>
+      <option value="MGWAS">mGWAS Colocalized Loci</option>
+    </select>
+    <button id="btnExport">Export Filtered TSV</button>
+  </div>
+
+  <div class="layout">
+    <div class="panel">
+      <div class="panel-hd">
+        <span>Pan-MGC Loci Catalog (<span id="rowCount">0</span> shown)</span>
+        <span style="font-weight:400;color:#64748b;font-size:12px;">Click column header to sort &bull; Click row to inspect architecture</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th data-k="id">Locus ID</th>
+              <th data-k="cx_label">Complex</th>
+              <th data-k="chrom">Coord</th>
+              <th data-k="type">Class</th>
+              <th data-k="n_members">Core/Union</th>
+              <th data-k="occ_class">Tier</th>
+              <th data-k="mean_cis">Mean CIS</th>
+              <th data-k="delta">Crop&minus;Wild</th>
+              <th data-k="fdr">FDR</th>
+            </tr>
+          </thead>
+          <tbody id="locusBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-hd">
+        <span>Syntenic Architecture &amp; Population State Inspector</span>
+      </div>
+      <div class="detail-body" id="detailPane"></div>
+    </div>
+  </div>
+</main>
+
+<script src="panmgc_atlas_data.js"></script>
+<script>
+(function() {
+  const D = window.PANMGC_ATLAS || {summary:{}, complexes:[], loci:[]};
+  const kpi = document.getElementById("kpiStrip");
+  const S = D.summary;
+  const kpis = [
+    [S.n_complexes || 0, "Species Complexes"],
+    [(S.n_qc_genomes || 0).toLocaleString(), "QC-Verified Genomes"],
+    [(S.n_dedup_genomes || 0).toLocaleString(), "Non-Redundant Lineages"],
+    [(S.n_loci || 0).toLocaleString(), "Pan-MGC Loci"],
+    [S.n_ctrl || 0, "Validated Control BGCs"],
+    [S.n_remodeled || 0, "Wild–crop divergent loci (within-complex q < 0.01 & |Δ intact| > 10 pp)"]
+  ];
+  kpi.innerHTML = kpis.map(([v, l]) => `<div class="kpi"><div class="val">${v}</div><div class="lbl">${l}</div></div>`).join("");
+
+  const fCx = document.getElementById("fComplex");
+  D.complexes.forEach(c => {
+    const o = document.createElement("option");
+    o.value = c.cx;
+    o.textContent = `${c.label} (n=${c.n_qc}, ${c.n_loci} loci)`;
+    fCx.appendChild(o);
+  });
+
+  let sortKey = "fdr", sortAsc = true, activeId = D.loci[0]?.id || null, currentRows = [];
+
+  function filterAndSort() {
+    const q = document.getElementById("qSearch").value.trim().toLowerCase();
+    const cx = fCx.value;
+    const cl = document.getElementById("fClass").value;
+    const tr = document.getElementById("fTraj").value;
+    currentRows = D.loci.filter(r => {
+      if (cx && r.cx !== cx) return false;
+      if (cl && r.occ_class !== cl) return false;
+      if (tr === "CTRL" && !r.is_ctrl) return false;
+      if (tr === "MGWAS" && !r.mgwas) return false;
+      if (["Domestication UP", "Domestication DOWN", "Did not meet both criteria", "Not tested"].includes(tr) && r.traj !== tr) return false;
+      if (q) {
+        const hay = `${r.id} ${r.cx_label} ${r.chrom} ${r.type} ${r.domains} ${r.mgwas} ${r.traj}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    currentRows.sort((a, b) => {
+      let va = a[sortKey], vb = b[sortKey];
+      const aNull = (va === null || va === undefined || va === "");
+      const bNull = (vb === null || vb === undefined || vb === "");
+      if (aNull && bNull) return a.id.localeCompare(b.id);
+      if (aNull) return 1;
+      if (bNull) return -1;
+      if (typeof va === "string") return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+      return sortAsc ? (va - vb) : (vb - va);
+    });
+    document.getElementById("rowCount").textContent = currentRows.length;
+    renderTable();
+    if (!currentRows.find(x => x.id === activeId) && currentRows[0]) activeId = currentRows[0].id;
+    renderDetail(D.loci.find(x => x.id === activeId));
+  }
+
+  function fmtFdr(val) {
+    if (val === null || val === undefined || Number.isNaN(Number(val))) return "NA";
+    const num = Number(val);
+    return num < 0.01 ? num.toExponential(1) : num.toFixed(2);
+  }
+
+  function renderTable() {
+    const tb = document.getElementById("locusBody");
+    tb.innerHTML = currentRows.map(r => {
+      const dTxt = (r.delta === null || r.delta === undefined) ? "NA" : `${r.delta > 0 ? "+" : ""}${r.delta}%`;
+      const dCls = r.traj === "Domestication UP" ? "badge b-up" : (r.traj === "Domestication DOWN" ? "badge b-down" : "");
+      const ctrl = r.is_ctrl ? `<span class="badge b-ctrl">CTRL</span>` : "";
+      const pos = r.chrom ? `${r.chrom}:${(r.start/1e6).toFixed(2)}Mb` : "NA";
+      return `<tr class="row-item ${r.id === activeId ? 'active' : ''}" data-id="${r.id}">
+        <td><strong>${r.id}</strong>${ctrl}</td>
+        <td>${r.cx_label}</td>
+        <td>${pos}</td>
+        <td>${r.type}</td>
+        <td>${r.n_members} / ${r.n_union}</td>
+        <td><span class="badge b-${r.occ_class}">${r.occ_class}</span></td>
+        <td>${Number(r.mean_cis).toFixed(2)}</td>
+        <td><span class="${dCls}">${dTxt}</span></td>
+        <td>${fmtFdr(r.fdr)}</td>
+      </tr>`;
+    }).join("");
+    tb.querySelectorAll("tr.row-item").forEach(el => {
+      el.addEventListener("click", () => {
+        activeId = el.dataset.id;
+        renderTable();
+        renderDetail(D.loci.find(x => x.id === activeId));
+      });
+    });
+  }
+
+  function renderDetail(r) {
+    const pane = document.getElementById("detailPane");
+    if (!r) { pane.innerHTML = "<p>No locus matches current filter.</p>"; return; }
+    const spanKb = r.end > r.start ? ((r.end - r.start) / 1000).toFixed(1) + " kb" : "—";
+    const nTotArrows = Math.min(4, r.anchors_l) + r.n_members + Math.min(4, r.anchors_r);
+    const w = 520, h = 58, step = Math.floor((w - 20) / Math.max(nTotArrows, 1));
+    let x = 10, arrows = "";
+    for (let i = 0; i < Math.min(4, r.anchors_l); i++, x += step) {
+      arrows += `<polygon points="${x},20 ${x+step-8},20 ${x+step-3},28 ${x+step-8},36 ${x},36" fill="#cbd5e1"/>`;
+    }
+    for (let i = 0; i < r.n_members; i++, x += step) {
+      const col = i % 2 === 0 ? "#0f4c81" : "#0f766e";
+      arrows += `<polygon points="${x},16 ${x+step-8},16 ${x+step-2},28 ${x+step-8},40 ${x},40" fill="${col}"/>`;
+    }
+    for (let i = 0; i < Math.min(4, r.anchors_r); i++, x += step) {
+      arrows += `<polygon points="${x},20 ${x+step-8},20 ${x+step-3},28 ${x+step-8},36 ${x},36" fill="#cbd5e1"/>`;
+    }
+
+    const bars = r.sp_breakdown.map(sb => {
+      const tot = sb.counts.reduce((a, b) => a + b, 0) || 1;
+      const cols = ["#0f766e", "#d97706", "#7c3aed", "#cbd5e1"];
+      let bx = 175, rects = "";
+      sb.counts.forEach((c, idx) => {
+        const bw = (c / tot) * 290;
+        if (bw > 0.5) {
+          rects += `<rect x="${bx.toFixed(1)}" y="3" width="${bw.toFixed(1)}" height="16" fill="${cols[idx]}"/>`;
+          bx += bw;
+        }
+      });
+      const label = sb.group.length > 26 ? sb.group.slice(0, 25) + "…" : sb.group;
+      return `<svg width="520" height="23" viewBox="0 0 520 23" style="display:block;">
+        <text x="0" y="15" font-size="11.5" fill="#334155">${label} (n=${tot})</text>
+        ${rects}
+        <text x="472" y="15" font-size="11" fill="#475569">${Math.round(sb.counts[0]*100/tot)}%</text>
+      </svg>`;
+    }).join("");
+
+    pane.innerHTML = `
+      <div class="detail-title">${r.id}</div>
+      <div class="detail-sub">${r.cx_label} &bull; ${r.family} &bull; Ref: <code>${r.ref}</code> (${r.chrom}:${r.start.toLocaleString()}–${r.end.toLocaleString()}, ${spanKb})</div>
+      <div class="meta-grid">
+        <div class="meta-box"><div class="k">Pathway Class</div><div class="v">${r.type}</div></div>
+        <div class="meta-box"><div class="k">Denoised / Union</div><div class="v">${r.n_members} / ${r.n_union} enzymes</div></div>
+        <div class="meta-box"><div class="k">Intact / Mean CIS</div><div class="v">${r.frac_intact}% / ${r.mean_cis}</div></div>
+        <div class="meta-box"><div class="k">Wild–Crop Status</div><div class="v" title="${r.traj}">${r.traj}</div></div>
+        <div class="meta-box"><div class="k">Crop &minus; Wild Intact</div><div class="v">${(r.delta === null || r.delta === undefined) ? "NA" : `${r.delta > 0 ? "+" : ""}${r.delta}%`}</div></div>
+        <div class="meta-box"><div class="k">Within-Complex q</div><div class="v">${fmtFdr(r.fdr)}</div></div>
+      </div>
+      <div class="sect-label">Syntenic Window Schematic (&minus;${r.anchors_l} Left Anchors | ${r.n_members} Core Enzymes | +${r.anchors_r} Right Anchors)</div>
+      <svg viewBox="0 0 520 52" width="100%" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">
+        <line x1="6" y1="28" x2="514" y2="28" stroke="#94a3b8" stroke-width="2"/>
+        ${arrows}
+      </svg>
+      <div style="font-size:12px;color:#475569;margin-top:6px;"><strong>Biosynthetic Pfam Signatures:</strong> ${r.domains || "Curated experimental positive-control enzymes"}</div>
+      <div style="font-size:12px;color:#475569;margin-top:4px;"><strong>Canonical Query Members:</strong> <code>${r.members.join(", ")}</code></div>
+      ${r.mgwas ? `<div style="margin-top:8px;padding:8px 10px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;font-size:12px;color:#065f46;"><strong>Colocalized mGWAS Metabolites:</strong> ${r.mgwas}</div>` : ""}
+      <div class="sect-label">Taxon / Subpopulation Structural State Breakdown (% Intact on right)</div>
+      <div class="legend">
+        <span><i class="dot" style="background:#0f766e"></i>Intact</span>
+        <span><i class="dot" style="background:#d97706"></i>Nonsense LoF</span>
+        <span><i class="dot" style="background:#7c3aed"></i>Partial / Truncated</span>
+        <span><i class="dot" style="background:#cbd5e1"></i>Flank-Verified Absent</span>
+      </div>
+      <div>${bars}</div>
+    `;
+  }
+
+  document.querySelectorAll("th[data-k]").forEach(th => {
+    th.addEventListener("click", () => {
+      const k = th.dataset.k;
+      if (sortKey === k) sortAsc = !sortAsc; else { sortKey = k; sortAsc = true; }
+      filterAndSort();
+    });
+  });
+  ["qSearch", "fComplex", "fClass", "fTraj"].forEach(id => {
+    document.getElementById(id).addEventListener("input", filterAndSort);
+    document.getElementById(id).addEventListener("change", filterAndSort);
+  });
+  document.getElementById("btnExport").addEventListener("click", () => {
+    const cols = ["id","cx","chrom","start","end","type","n_members","n_union","occ_class","frac_intact","mean_cis","tested_wild_crop","wild_intact","crop_intact","delta","p_val","fdr","traj","domains","mgwas"];
+    const tsv = [cols.join("\t")].concat(currentRows.map(r => cols.map(c => (r[c] === null || r[c] === undefined) ? "" : r[c]).join("\t"))).join("\n");
+    const blob = new Blob([tsv], {type: "text/tab-separated-values"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "PanMGC_Atlas_filtered.tsv";
+    a.click();
+  });
+
+  filterAndSort();
+})();
+</script>
+</body>
+</html>

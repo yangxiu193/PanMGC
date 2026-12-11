@@ -1,0 +1,44 @@
+id	species	material	dup_rep	dup_group_size	seed_label	inferred_subpop	knn
+BRA_0001	Brassica rapa	Brassica rapa genome v3.0	BRA_0001	2			
+BRA_0002	Brassica rapa	BRO	BRA_0002	1			
+BRA_0003	Brassica rapa	MIZ	BRA_0003	1			
+BRA_0004	Brassica rapa	OIB	BRA_0004	1			
+BRA_0005	Brassica rapa	TUE	BRA_0005	1			
+BRA_0006	Brassica rapa	PCA	BRA_0006	1			
+BRA_0007	Brassica rapa	CXB	BRA_0007	1			
+BRA_0008	Brassica rapa	TUA	BRA_0008	1			
+BRA_0009	Brassica rapa	TCA	BRA_0009	1			
+BRA_0010	Brassica rapa	CCA	BRA_0010	1			
+BRA_0011	Brassica rapa	CCB	BRA_0011	1			
+BRA_0012	Brassica rapa	CXA	BRA_0012	1			
+BRA_0013	Brassica rapa	PCB	BRA_0013	1			
+BRA_0016	Brassica rapa	OIA	BRA_0016	1			
+BRA_0017	Brassica rapa	OIC	BRA_0017	1			
+BRA_0020	Brassica rapa	HongShanCaiTai	BRA_0020	1			
+BRA_0021	Brassica rapa	DH40	BRA_0021	2			
+BRA_0022	Brassica rapa	SQB	BRA_0022	1			
+BRA_0023	Brassica rapa	DLZ	BRA_0023	1			
+BRA_0025	Brassica rapa	FPsc (B3)	BRA_0025	1			
+BRA_0027	Brassica rapa	ZYCX	BRA_0027	1			
+BRA_0029	Brassica rapa	PC-fu	BRA_0029	1			
+BRA_0030	Brassica rapa	HR-2023	BRA_0030	1			
+BRA_0031	Brassica rapa	OI1_Oil seeds	BRA_0031	1			
+BRA_0032	Brassica rapa	TU1_Turnip	BRA_0032	1			
+BRA_0033	Brassica rapa	CC2_Chinese cabbage	BRA_0033	1			
+BRA_0034	Brassica rapa	CCA03_Chinese cabbage	BRA_0034	1			
+BRA_0035	Brassica rapa	TC1_Taicai	BRA_0035	1			
+BRA_0036	Brassica rapa	CC3_Chinese cabbage	BRA_0036	1			
+BRA_0037	Brassica rapa	CX1_Caixin	BRA_0037	1			
+BRA_0038	Brassica rapa	MIZ1_Mizuna	BRA_0038	1			
+BRA_0039	Brassica rapa	PC1_Pak choi	BRA_0039	1			
+BRA_0040	Brassica rapa	WTC1_Wutacai	BRA_0040	1			
+BRA_0041	Brassica rapa	CC1_Chinese cabbage	BRA_0041	1			
+BRA_0042	Brassica rapa	DH40	BRA_0021	2			
+BRA_0043	Brassica rapa	Wenzhou Pan Cai	BRA_0046	2			
+BRA_0044	Brassica rapa	O_302V	BRA_0044	1			
+BRA_0045	Brassica rapa	R500	BRA_0048	2			
+BRA_0046	Brassica rapa	Wenzhou Pancai	BRA_0046	2			
+BRA_0047	Brassica rapa		BRA_0047	1			
+BRA_0048	Brassica rapa		BRA_0048	2			
+BRA_0049	Brassica rapa		BRA_0049	1			
+BRA_0050	Brassica rapa	Chiifu-401-42	BRA_0001	2			

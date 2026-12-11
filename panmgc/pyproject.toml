@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "panmgc"
+version = "1.0.0"
+description = "Annotation-free synteny-anchored genotyping and frequency-denoised discovery of plant metabolic gene clusters across pangenomes"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Xiu Yang", email = "627316559@qq.com"}
+]
+dependencies = []
+
+[project.scripts]
+panmgc = "panmgc.cli:main"
